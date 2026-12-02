@@ -10,7 +10,7 @@ import { SCENES } from './themes/scenes.ts'
 import { THEMES, type ThemeDef } from './themes/themes.ts'
 
 const here = import.meta.dir
-const SITE = 'https://rvanhorn.github.io/Claude-Theme-Lab/'
+const SITE = 'https://rvanhorn.github.io/claude-theme-lab/'
 const refused: string[] = []
 const dropped: string[] = []
 

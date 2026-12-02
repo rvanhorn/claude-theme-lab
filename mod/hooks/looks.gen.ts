@@ -3,7 +3,7 @@ import type { ThemeSetArgs } from 'claude-code'
 
 import type { makeColors } from './make-colors.js'
 
-export const SITE = "https://rvanhorn.github.io/Claude-Theme-Lab/"
+export const SITE = "https://rvanhorn.github.io/claude-theme-lab/"
 
 export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
   "night-lagoon": {

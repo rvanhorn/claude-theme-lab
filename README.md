@@ -2,7 +2,7 @@
 
 Themes for the Code tab of the Claude desktop app, a site to preview them, and a mod that switches between them.
 
-**Try the Theme Lab:** https://rvanhorn.github.io/Claude-Theme-Lab/
+**Try the Theme Lab:** https://rvanhorn.github.io/claude-theme-lab/
 
 The Theme Lab shows each of its 656 themes on a drawn desktop window: a conversation, a diff, and a code file. Pick a theme, press **Use This Theme**, and paste the copied `/look` command into a session.
 
@@ -11,7 +11,7 @@ The Theme Lab shows each of its 656 themes on a drawn desktop window: a conversa
 The `theme-lab` mod adds the `/look` command to Claude Code. Install it from a terminal:
 
 ```sh
-claude plugin marketplace add rvanhorn/Claude-Theme-Lab
+claude plugin marketplace add rvanhorn/claude-theme-lab
 claude plugin install theme-lab@claude-themes
 ```
 
@@ -33,8 +33,8 @@ claude plugin update theme-lab@claude-themes
 You need [Bun](https://bun.sh).
 
 ```sh
-git clone https://github.com/rvanhorn/Claude-Theme-Lab.git
-cd Claude-Theme-Lab
+git clone https://github.com/rvanhorn/claude-theme-lab.git
+cd claude-theme-lab
 bun run lab
 ```
 
