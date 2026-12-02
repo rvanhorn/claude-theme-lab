@@ -1,0 +1,5 @@
+{
+  "name": "theme-switcher",
+  "version": "0.3.0",
+  "description": "Switch the Desktop look with /look <id>; the pick carries to new sessions."
+}

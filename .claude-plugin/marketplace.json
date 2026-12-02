@@ -1,0 +1,11 @@
+{
+  "name": "claude-themes",
+  "owner": { "name": "Richard Van Horn" },
+  "plugins": [
+    {
+      "name": "theme-switcher",
+      "source": "./mod",
+      "description": "Switch the Desktop look with /look <id>; the pick carries to new sessions."
+    }
+  ]
+}
