@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Theme Lab</title>
+<meta name="description" content="Browse Claude Desktop themes on a drawn Desktop window, customize one, and copy the /look command or a custom-theme prompt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* The drawn window. Everything inside is 1280 by 800 and scaled to fit. */
+.stage{position:relative;width:100%;aspect-ratio:1280/800;border-radius:14px;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.win{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;display:grid;grid-template-columns:232px minmax(0,1fr) var(--pane);overflow:hidden;border-radius:14px;color:var(--tp);font:14px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;isolation:isolate;background:var(--s1)}
+.win .bd{position:absolute;inset:0;z-index:0;overflow:hidden}
+.win .bd svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.side,.main,.pane{position:relative;z-index:1;min-width:0}
+.side{background:var(--s0);border-right:1px solid var(--wline);padding:14px 10px;display:flex;flex-direction:column;gap:2px;color:var(--ts)}
+.pane{background:var(--s1);border-left:1px solid var(--wline);overflow:hidden}
+.win.glass .side,.win.glass .pane,.win.glass .mhead{background:var(--glass);backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur))}
+.lights{display:flex;gap:8px;padding:2px 6px 16px}
+.lights i{width:12px;height:12px;border-radius:50%}
+/* macOS's own window buttons, the same in every theme. */
+.win{--close:#ff5f57;--minimize:#febc2e;--zoom:#28c840}
+.lights i:nth-child(1){background:var(--close)}
+.lights i:nth-child(2){background:var(--minimize)}
+.lights i:nth-child(3){background:var(--zoom)}
+.nav{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px}
+.ico{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.grp{margin:18px 10px 6px;font-size:13px;color:var(--tm)}
+.sess{padding:7px 10px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sess.on{background:var(--s3);color:var(--tp)}
+.me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-top:1px solid var(--wline)}
+.me i{width:24px;height:24px;border-radius:50%;background:var(--acf);color:var(--onac);font:600 12px/24px system-ui;text-align:center;font-style:normal}
+.main{display:flex;flex-direction:column}
+.mhead{height:52px;flex:none;display:flex;align-items:center;gap:8px;padding:0 20px;border-bottom:1px solid var(--wline);color:var(--ts)}
+.mhead .t{color:var(--tp);font-weight:500}
+.mhead .r{margin-left:auto;display:flex;gap:16px}
+.feed{flex:1;min-height:0;overflow:hidden;padding:26px 0 150px}
+.col{width:min(660px,calc(100% - 64px));margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.win .u{align-self:flex-end;max-width:80%;background:var(--s2);border-radius:12px;padding:10px 14px}
+.win .a h3{font-size:16px;font-weight:600;margin:0 0 6px}
+.win .a p{margin:0 0 8px}.win .a p:last-child{margin:0}
+.win .a ul{margin:0 0 4px;padding-left:20px}
+.win .a code{font:12.5px ui-monospace,Menlo,monospace;background:color-mix(in srgb,currentColor 12%,transparent);padding:1px 5px;border-radius:4px}
+.win .tool{display:flex;align-items:center;gap:8px;color:var(--ts);font-size:13px;align-self:flex-start;max-width:100%}
+.win .tool .k{font-weight:600}
+.add{color:var(--add)}.rem{color:var(--rem)}.ok{color:var(--sc)}
+.spin{width:12px;height:12px;border-radius:50%;border:2px solid var(--ac);border-right-color:transparent}
+.compose{position:absolute;left:0;right:0;bottom:18px}
+.box{width:min(660px,calc(100% - 48px));margin:0 auto;background:var(--s2);border:1px solid var(--wline);border-radius:16px;padding:12px 14px 10px;color:var(--tm)}
+.box .row{display:flex;align-items:center;gap:14px;margin-top:18px;font-size:13px;color:var(--ts)}
+.send{margin-left:auto;width:28px;height:28px;border-radius:50%;background:var(--acf);display:grid;place-items:center;color:var(--onac)}
+.ph{padding:16px 20px;border-bottom:1px solid var(--wline);display:flex;align-items:center;gap:10px}
+.ph .t{font-weight:600}
+.drow{display:flex;align-items:center;gap:12px;padding:9px 20px;color:var(--tp)}
+.drow .v{margin-left:auto;color:var(--tm)}
+.sw2{margin-left:auto;width:34px;height:20px;border-radius:10px;background:var(--acf);position:relative}
+.sw2::after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--onac)}
+.meter{margin-left:auto;width:70px;height:6px;border-radius:3px;background:var(--s3);overflow:hidden}
+.meter b{display:block;width:31%;height:100%;background:var(--ac)}
+.hr{height:1px;background:var(--wline);margin:8px 20px}
+.pr{margin-left:auto;border:1px solid var(--wline);border-radius:8px;padding:4px 10px;color:var(--ts);font-size:13px}
+.code{font:12.5px/20px ui-monospace,"SF Mono",Menlo,monospace;padding:10px 0;white-space:pre}
+.ln{display:flex}
+.ln .no{width:44px;flex:none;text-align:right;padding-right:14px;color:var(--tm);opacity:.7}
+.ln .sg{width:16px;flex:none}
+.ln.p{background:color-mix(in srgb,var(--add) 14%,transparent)}.ln.p .sg{color:var(--add)}
+.ln.m{background:color-mix(in srgb,var(--rem) 14%,transparent)}.ln.m .sg{color:var(--rem)}
+.ln.cur{background:var(--s2)}
+.win .k{color:var(--ac)}.win .s{color:var(--sc)}.win .l{color:var(--pr)}.win .f{color:var(--dg)}.win .y{color:var(--wn)}.win .c{color:var(--tm);font-style:italic}
+.win .tool .k{color:inherit}
+.ftab{display:flex;gap:2px;padding:8px 12px 0;border-bottom:1px solid var(--wline);font-size:13px}
+.ftab span{padding:6px 12px;border-radius:8px 8px 0 0;color:var(--ts)}
+.ftab span.on{background:var(--s2);color:var(--tp)}
+
+/* A small drawing of one theme for cards and list rows: sidebar, a bubble, an accent line. */
+.mini{position:relative;display:block;overflow:hidden;border-radius:6px;aspect-ratio:16/10}
+.mini i{position:absolute;display:block;font-style:normal}
+.mini .m-side{left:0;top:0;bottom:0;width:24%}
+.mini .m-bub{right:10%;top:16%;width:38%;height:16%;border-radius:4px}
+.mini .m-ac{left:32%;top:44%;width:28%;height:7%;border-radius:3px}
+.mini .m-tx{left:32%;height:6%;border-radius:3px;opacity:.55}
+.pstrip{display:flex;height:6px;border-radius:3px;overflow:hidden}
+.pstrip i{flex:1}
+@media(prefers-reduced-motion:reduce){.win .bd *{animation:none!important}}
+
+/* Shared controls. The page sets the color tokens on :root. */
+:root{--scrim:rgb(0 0 0 / .18);--ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);--h:32px;--r:4px;--rp:8px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.brand{font-weight:400;white-space:nowrap}
+.brand b{font-weight:800;margin-right:4px}
+.oneline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn,.icon{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--h);padding:0 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--raised);color:var(--ink);font-weight:500;cursor:pointer;white-space:nowrap}
+.icon{min-width:var(--h);padding:0}
+.btn.primary{background:var(--fill);color:var(--on-fill);border-color:transparent;font-weight:600}
+@media(hover:hover) and (pointer:fine){.btn:hover,.icon:hover{border-color:var(--muted);transition:border-color .15s}}
+.badge{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--fill);color:var(--on-fill);font-size:12px;line-height:18px;font-weight:600}
+.badge:empty{display:none}
+.search{position:relative;display:flex;align-items:center;flex:1}
+.search .ico{position:absolute;left:9px;color:var(--muted);pointer-events:none}
+.search input{width:100%;min-height:var(--h);padding:0 40px 0 32px;border:1px solid var(--line);border-radius:var(--r);background:var(--input)}
+.search input::placeholder{color:var(--muted)}
+.search kbd{position:absolute;right:6px;font:12px/1 Geist,system-ui,sans-serif;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:3px 5px}
+.seg{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:var(--r);background:var(--input)}
+.seg button{min-height:28px;padding:0 10px;border:0;border-radius:3px;background:none;font-weight:500;cursor:pointer}
+.seg button[aria-selected=true]{background:var(--raised);font-weight:600}
+.list{position:relative;list-style:none;margin:0;padding:4px;display:grid;gap:1px;align-content:start}
+.trow{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:4px 8px;border:1px solid transparent;border-radius:6px;background:none;text-align:left;cursor:pointer}
+.trow[aria-current=true]{background:var(--raised);border-color:var(--line);font-weight:600}
+@media(hover:hover) and (pointer:fine){.trow:hover{border-color:var(--line)}}
+.trow .mini{width:36px;flex:none;border:1px solid var(--line);border-radius:4px}
+.trow .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{padding:16px 8px;display:grid;gap:10px;justify-items:start}
+.empty p{margin:0}
+.fallback{min-height:var(--h);width:22ch;padding:0 8px;border:1px solid var(--line);border-radius:var(--r);background:var(--input);font:13px ui-monospace,Menlo,monospace}
+
+/* Right-edge drawers. They slide in from the edge and leave the same way. */
+dialog.drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(360px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;padding:0;border:0;border-left:1px solid var(--line);background:var(--panel);color:var(--ink);transition:transform .2s var(--ease-drawer),display .2s allow-discrete}
+dialog.drawer:not([open]){transform:translateX(100%)}
+@starting-style{dialog.drawer[open]{transform:translateX(100%)}}
+dialog.drawer::backdrop{background:var(--scrim)}
+.dr{display:flex;flex-direction:column;height:100%}
+.dr-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dr-head h2{margin:0;font-size:16px;font-weight:600}
+.dr-body{flex:1;overflow-y:auto;padding:16px}
+.dr-foot{display:flex;justify-content:space-between;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.field{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;font-weight:600}
+.field select,.ed-swap select{min-height:var(--h);padding:0 8px;border:1px solid var(--line);border-radius:var(--r);background:var(--input);font-weight:400}
+.field select{width:min(180px,55%)}
+fieldset{border:0;margin:0 0 16px;padding:0}
+legend{padding:0;margin:0 0 4px;font-weight:600}
+.opt{display:flex;align-items:center;gap:8px;min-height:30px;cursor:pointer}
+.opt input{accent-color:var(--fill);width:16px;height:16px;margin:0}
+.opt .n{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.opt[data-zero=true]{opacity:.5}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.ed-rows{display:grid;gap:4px}
+.ed-row{display:grid;grid-template-columns:32px minmax(0,1fr) 92px;align-items:center;gap:10px}
+.ed-row input[type=color]{width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:var(--r);background:none;cursor:pointer}
+.ed-row .hex{min-height:var(--h);padding:0 8px;border:1px solid var(--line);border-radius:var(--r);background:var(--input);font:13px ui-monospace,Menlo,monospace}
+.ed-swap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.ed-sub{flex-basis:100%;font-weight:600}
+.ed-swap select{flex:1 1 40%}
+.ed-swap .btn{flex:1 1 100%}
+.ed-note{margin:8px 0 12px;color:var(--muted)}
+.ed-name{display:grid;gap:4px;margin:0 0 16px;font-weight:600}
+.ed-name input{min-height:var(--h);padding:0 8px;border:1px solid var(--line);border-radius:var(--r);background:var(--input);font-weight:400}
+.ed-name input::placeholder{color:var(--muted)}
+.ed-prompt{display:grid;gap:6px;margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.ed-prompt textarea{width:100%;resize:vertical;padding:8px;border:1px solid var(--line);border-radius:var(--r);background:var(--input);font:12px/1.5 ui-monospace,Menlo,monospace}
+.ed-acts{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:760px),(pointer:coarse){
+  :root{--h:44px}
+  .seg button{min-height:44px}
+  .trow{min-height:44px}
+  .opt{min-height:44px}
+  .ed-row{grid-template-columns:44px minmax(0,1fr) 92px}
+  .ed-row input[type=color]{width:44px;height:44px}
+}
+
+/* The page. */
+:root{color-scheme:dark;--page:#101114;--panel:#16171b;--raised:#1e2025;--input:#101114;--ink:#e4e6ea;--muted:#a4a8b1;--accent:#8fb3f0;--fill:#8fb3f0;--on-fill:#101114;--line:#ffffff1f}
+.shell{display:grid;grid-template-columns:328px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--panel)}
+.rail-head{display:grid;gap:10px;padding:16px 12px 8px}
+.brand{margin:0 0 2px;font-weight:600;font-size:15px}
+.find{display:flex;gap:6px}
+.find .search input,.find .btn{background:var(--raised);border-color:var(--line)}
+.find .btn kbd{font:12px/1 Geist,system-ui,sans-serif;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:3px 5px}
+.list-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:4px 12px 0;padding:8px 8px 6px;border-top:1px solid var(--line)}
+.list-head h2{margin:0;font-size:13px;font-weight:600}
+.count{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.rail .list{flex:1;overflow-y:auto;padding:0 8px 16px}
+.content{padding:20px clamp(16px,2.5vw,32px) 32px;display:flex;flex-direction:column;gap:14px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 24px}
+.title{flex:1 1 360px}
+.title h1{margin:0 0 4px;font:800 30px/1.1 Geist,system-ui,sans-serif;letter-spacing:-.01em;color:var(--accent)}
+.title p{margin:0;max-width:70ch}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.meta{color:var(--muted);font-size:13px;margin-right:auto}
+.edited{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:3px;padding:1px 6px;color:var(--ink)}
+.step{display:flex;gap:6px}
+@media(max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .rail .list{max-height:264px}
+  .acts{width:100%}.acts .btn{flex:1}
+}
+/* The logo's slot beside the name; it takes no space until a logo goes in. */
+.logo{display:inline-block;width:20px;height:20px;margin-right:8px;vertical-align:-4px}
+.logo:empty{display:none}
+</style>
+<style id="rules"></style>
+</head>
+<body>
+<div class="shell">
+  <nav class="rail" aria-label="Themes">
+    <div class="rail-head">
+      <p class="brand"><span class="logo" id="logo" aria-hidden="true"></span>Claude <b>Theme Lab</b></p>
+      <div class="find">
+        <label class="search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg><input type="search" id="q" aria-label="Search Themes" autocomplete="off"><kbd>&#8984;K</kbd></label>
+        <button class="btn" id="filter" type="button" aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="F" title="Filter (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter<b class="badge" data-badge></b><kbd>F</kbd></button>
+      </div>
+    </div>
+    <div class="list-head"><h2>Themes</h2><span class="count" id="count" aria-live="polite"></span></div>
+    <ul class="list" id="list"></ul>
+  </nav>
+  <main class="content">
+    <header class="head">
+      <div class="title"><h1 id="name"></h1><p class="oneline" id="tagline"></p></div>
+      <div class="acts">
+        <button class="btn" id="custom" type="button" aria-haspopup="dialog" aria-expanded="false"></button>
+        <button class="btn primary" id="use" type="button"></button>
+        <input class="fallback" id="fallback" readonly hidden aria-label="Command to Copy">
+      </div>
+    </header>
+    <div class="bar">
+      <div class="seg" role="tablist" aria-label="Screen">
+        <button role="tab" type="button" data-screen="chat" aria-selected="true">Conversation</button>
+        <button role="tab" type="button" data-screen="diff" aria-selected="false">Changes</button>
+        <button role="tab" type="button" data-screen="code" aria-selected="false">Code File</button>
+      </div>
+      <span class="meta" id="meta"></span>
+      <div class="step">
+        <button class="icon" id="prev" type="button" aria-label="Previous Theme" title="Previous Theme (Up Arrow)"></button>
+        <button class="icon" id="next" type="button" aria-label="Next Theme" title="Next Theme (Down Arrow)"></button>
+      </div>
+    </div>
+    <div class="stage" id="stage"><div class="win" id="win"></div></div>
+  </main>
+</div>
+<dialog class="drawer" id="filters"></dialog>
+<dialog class="drawer" id="editor" aria-labelledby="ed-title"><div class="dr"><header class="dr-head"><h2 id="ed-title">Customize Theme</h2><button type="button" class="icon" data-close aria-label="Close Customize Theme" title="Close Customize Theme" id="ed-x"></button></header><div class="dr-body" id="ed"></div></div></dialog>
+<script>
+window.THEMES = /*THEMES*/[];
+</script>
+<script>
+// The drawn Desktop window, painted from a theme's data, and the small theme drawings for list rows.
+(() => {
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const NAMES = { 'surface-0': 'var(--s0)', 'surface-1': 'var(--s1)', 'surface-2': 'var(--s2)', 'surface-3': 'var(--s3)', 'text-primary': 'var(--tp)', 'text-secondary': 'var(--ts)', 'text-muted': 'var(--tm)', 'bg-user-message': 'var(--s2)', 'bg-assistant-message': 'var(--s2)', 'text-user-message': 'var(--tp)', 'text-assistant-message': 'var(--tp)' };
+const col = c => NAMES[c] || c;
+const FONTS = { sans: '-apple-system,BlinkMacSystemFont,system-ui,sans-serif', serif: '"New York",ui-serif,Georgia,serif', mono: 'ui-monospace,"SF Mono",Menlo,monospace', code: 'ui-monospace,"SF Mono",Menlo,monospace', cursive: '"Bradley Hand","Segoe Print","Comic Sans MS",cursive' };
+const WEIGHT = { regular: 400, medium: 500, semibold: 600, bold: 700 };
+const lum = hex => { const v = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+const stops = list => list.map(s => typeof s === 'string' ? col(s) : `${col(s.color)} ${(s.at * 100).toFixed(0)}%`).join(',');
+const gradient = g => g.shape === 'radial' ? `radial-gradient(ellipse at center,${stops(g.stops)})` : `linear-gradient(${g.angle ?? 180}deg,${stops(g.stops)})`;
+const list = r => r === undefined ? [] : [].concat(r);
+
+const typeCss = r => [
+  r.color && `color:${col(r.color)}`,
+  r.fontFamily && `font-family:${FONTS[r.fontFamily[0]]}`,
+  r.fontSize && `font-size:${r.fontSize}px`,
+  r.fontWeight && `font-weight:${WEIGHT[r.fontWeight]}`,
+  r.italic && 'font-style:italic',
+  r.letterSpacing !== undefined && `letter-spacing:${r.letterSpacing}px`,
+  r.lineHeight && `line-height:${r.lineHeight}px`,
+].filter(Boolean);
+const boxCss = r => {
+  const out = [];
+  if (r.backgroundColor) out.push(`background-color:${col(r.backgroundColor)}`);
+  if (r.fill && r.fill.gradient) out.push(`background-image:${gradient(r.fill.gradient)}`);
+  if (r.radius !== undefined) out.push(`border-radius:${[].concat(r.radius).map(v => v + 'px').join(' ')}`);
+  if (r.borderColor) out.push(`border:${r.borderWidth ?? 1}px solid ${col(r.borderColor)}`);
+  if (r.shadow && r.shadow !== 'none') out.push(`box-shadow:${r.shadow.x ?? 0}px ${r.shadow.y ?? 0}px ${r.shadow.blur ?? 0}px ${col(r.shadow.color)}`);
+  const p = r.padding, py = r.paddingY ?? p, px = r.paddingX ?? p;
+  const sides = [r.paddingTop ?? py, r.paddingRight ?? px, r.paddingBottom ?? py, r.paddingLeft ?? px];
+  if (sides.some(v => v !== undefined)) out.push(`padding:${sides.map(v => (v ?? 0) + 'px').join(' ')}`);
+  if (r.rotate) out.push(`transform:rotate(${r.rotate}deg)`);
+  if (!r.color && r.backgroundColor && /^#[0-9a-f]{6}/i.test(r.backgroundColor)) out.push(`color:${lum(r.backgroundColor) > .4 ? '#111111' : '#ffffff'}`);
+  return out;
+};
+
+function rulesFor(t) {
+  const st = t.style, css = [];
+  if (st.Text) css.push(`.win .u,.win .a{${typeCss(st.Text).join(';')}}`);
+  list(st.UserMessage).forEach((r, i) => css.push(`.win .u.r${i}{${[...typeCss(r), ...boxCss(r)].join(';')}}`));
+  list(st.AssistantMessage).forEach((r, i) => css.push(`.win .a.r${i}{${[...typeCss(r), ...boxCss(r)].join(';')}}`));
+  if (st.Heading) css.push(`.win .a h3{${typeCss(st.Heading).join(';')}}`);
+  if (st.ToolUse) css.push(`.win .tool{${[...typeCss(st.ToolUse), ...boxCss(st.ToolUse)].join(';')}}`);
+  return css.join('\n');
+}
+
+function backdropHtml(t) {
+  const b = t.backdrop;
+  if (!b) return '';
+  if (t.scene) return t.scene;
+  if (b.color) return `<div style="position:absolute;inset:0;background:${col(b.color)}"></div>`;
+  if (b.gradient) return `<div style="position:absolute;inset:0;background:${gradient(b.gradient)}"></div>`;
+  const v = b.vector, [vw, vh] = [].concat(v.viewBox, v.viewBox);
+  const paths = v.paths.map(p => {
+    const o = typeof p === 'string' ? { d: p } : p, c = col(o.color || v.color);
+    return o.strokeWidth ? `<path d="${o.d}" fill="none" stroke="${c}" stroke-width="${o.strokeWidth}" vector-effect="non-scaling-stroke"/>` : `<path d="${o.d}" fill="${c}" fill-rule="evenodd"/>`;
+  }).join('');
+  if (v.repeat) {
+    const [w, h] = v.size || [vw, vh];
+    return `<svg aria-hidden="true"><defs><pattern id="pv" width="${w}" height="${h}" patternUnits="userSpaceOnUse"><svg viewBox="0 0 ${vw} ${vh}" width="${w}" height="${h}" preserveAspectRatio="none">${paths}</svg></pattern></defs><rect width="100%" height="100%" fill="url(#pv)"/></svg>`;
+  }
+  return `<svg viewBox="0 0 ${vw} ${vh}" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>`;
+}
+
+const ICON = {
+  plus: 'M12 5v14M5 12h14', search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4', box: 'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10', clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2', plug: 'M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4',
+  file: 'M6 3h8l4 4v14H6zM14 3v4h4', find: 'M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM19 19l-4.5-4.5', pen: 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3', term: 'M4 5h16v14H4zM8 10l3 2-3 2M13 15h4',
+  branch: 'M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9c0 6-12 3-12 9', folder: 'M3 6h6l2 2h10v11H3z', laptop: 'M5 5h14v10H5zM2 19h20', note: 'M5 4h14v16H5zM9 9h6M9 13h6', brain: 'M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 3 5 3 3 0 0 0 5 1V5a3 3 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-3 5 3 3 0 0 1-5 1',
+  screen: 'M3 4h18v12H3zM8 20h8', diff: 'M5 4h14v16H5zM12 8v6M9 11h6M9 17h6', down: 'M6 9l6 6 6-6', up: 'M12 19V5M6 11l6-6 6 6', share: 'M12 3v12M7 8l5-5 5 5M5 14v7h14v-7', list: 'M8 6h12M8 12h12M8 18h12M4 6h0M4 12h0M4 18h0', panel: 'M3 4h18v16H3zM15 4v16',
+  copy: 'M8 8h12v12H8zM4 16V4h12', check: 'M5 12l5 5 9-10', left: 'M15 6l-6 6 6 6', right: 'M9 6l6 6-6 6',
+  filter: 'M4 6h16M7 12h10M10 18h4', x: 'M6 6l12 12M18 6L6 18', palette: 'M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-1.2-1-1.6-1-2.7 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8zM7.5 11.5h0M10 7.5h0M14.5 7.5h0',
+  swap: 'M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7', reset: 'M4 4v6h6M4.5 15a8 8 0 1 0 1.5-8.5L4 10',
+};
+const ico = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
+
+const KW = /^(import|from|type|const|export|function|return|if|new|async|await)$/;
+function hl(line) {
+  const re = /(\/\/.*$)|('[^']*')|([A-Za-z_][A-Za-z0-9_]*)|(\d[\d_]*)|([^A-Za-z_\d']+)/g;
+  let out = '', m;
+  while ((m = re.exec(line))) {
+    const [tok, cmt, str, word, num] = m;
+    const rest = line.slice(re.lastIndex);
+    const cls = cmt ? 'c' : str ? 's' : num ? 'l' : word ? (KW.test(word) ? 'k' : /^[A-Z]/.test(word) ? 'y' : /^\s*\(/.test(rest) ? 'f' : '') : '';
+    out += cls ? `<span class="${cls}">${esc(tok)}</span>` : esc(tok);
+  }
+  return out;
+}
+
+const LIMIT_TS = `import { LRUCache } from 'lru-cache'
+import type { Plan } from '../billing/plans'
+
+// Requests allowed per key in each window.
+const LIMITS: Record<Plan, number> = { free: 20, pro: 120, team: 600 }
+const WINDOW_MS = 60_000
+
+const hits = new LRUCache<string, number[]>({ max: 50_000 })
+
+export function rateLimit(key: string, plan: Plan): boolean {
+  const now = Date.now()
+  const recent = (hits.get(key) ?? []).filter(t => now - t < WINDOW_MS)
+  if (recent.length >= LIMITS[plan]) {
+    return false
+  }
+  hits.set(key, [...recent, now])
+  return true
+}`;
+const DIFF = [
+  [' ', 1, "import { Router } from 'express'"], ['+', 2, "import { rateLimit } from './rateLimit'"], [' ', 3, "import { storeUpload } from '../storage'"], [' ', 4, ''],
+  [' ', 5, 'export const upload = Router()'], [' ', 6, ''], [' ', 7, "upload.post('/', async (req, res) => {"],
+  ['-', 8, '  const file = await storeUpload(req)'], ['-', 9, '  res.json({ id: file.id })'],
+  ['+', 8, '  if (!rateLimit(req.apiKey, req.plan)) {'], ['+', 9, "    return res.status(429).json({ error: 'rate_limited' })"], ['+', 10, '  }'],
+  ['+', 11, '  const file = await storeUpload(req)'], ['+', 12, '  res.status(201).json({ id: file.id })'], [' ', 13, '})'],
+];
+
+function pane(screen) {
+  if (screen === 'diff') {
+    return `<div class="ph">${ico('diff')}<span class="t">Changes</span><span class="pr"><span class="add">+24</span> <span class="rem">&minus;3</span></span></div>
+      <div class="ftab"><span class="on">upload.ts <span class="add">+6</span> <span class="rem">&minus;2</span></span><span>rateLimit.ts <span class="add">+18</span></span></div>
+      <div class="code">${DIFF.map(([s, n, t]) => `<div class="ln ${s === '+' ? 'p' : s === '-' ? 'm' : ''}"><span class="no">${n}</span><span class="sg">${s.trim()}</span><span>${hl(t)}</span></div>`).join('')}</div>`;
+  }
+  if (screen === 'code') {
+    return `<div class="ph">${ico('file')}<span class="t">rateLimit.ts</span><span style="margin-left:auto;color:var(--tm)">src/api</span></div>
+      <div class="code">${LIMIT_TS.split('\n').map((t, i) => `<div class="ln${i === 11 ? ' cur' : ''}"><span class="no">${i + 1}</span><span class="sg"></span><span>${hl(t)}</span></div>`).join('')}</div>`;
+  }
+  return `<div style="padding:14px 0">
+    <div class="drow" style="color:var(--ts)">Environment</div>
+    <div class="drow">${ico('laptop')}api-server</div>
+    <div class="drow">${ico('folder')}api-server <span style="color:var(--tm)">&middot; ~/Code</span></div>
+    <div class="drow">${ico('branch')}rate-limit</div>
+    <div class="drow">${ico('note')}Instructions</div>
+    <div class="drow">${ico('brain')}Memory<span class="v">Off</span></div>
+    <div class="drow">${ico('screen')}Remote Control<span class="sw2"></span></div>
+    <div class="hr"></div>
+    <div class="drow">Context<span class="meter"><b></b></span></div>
+    <div class="drow">Outputs<span class="v">2</span></div>
+    <div class="hr"></div>
+    <div class="drow" style="color:var(--ts)">Changes</div>
+    <div class="drow">${ico('diff')}<span class="add">+24</span><span class="rem">&minus;3</span><span class="pr">Create PR</span></div>
+  </div>`;
+}
+
+function feed(t) {
+  const nu = Math.max(1, list(t.style.UserMessage).length), na = Math.max(1, list(t.style.AssistantMessage).length);
+  let ui = 0, ai = 0;
+  const u = html => `<div class="u r${ui++ % nu}">${html}</div>`;
+  const a = html => `<div class="a r${ai++ % na}">${html}</div>`;
+  const tool = (icon, verb, rest) => `<div class="tool">${ico(icon)}<span class="k">${verb}</span><span>${rest}</span></div>`;
+  return [
+    u('Uploads time out under load. Add rate limiting to the upload endpoint and cover it with a test.'),
+    a("<p>I'll check how the upload route is wired before changing it.</p>"),
+    tool('file', 'Read', 'src/api/upload.ts'),
+    tool('find', 'Grep', '"rateLimit" in src &middot; no matches'),
+    a('<h3>What I found</h3><p>The route stores every file with no limit per key, so one client can fill the worker pool.</p><ul><li>Add <code>rateLimit(key, plan)</code> with a one-minute sliding window</li><li>Answer <code>429</code> with a <code>rate_limited</code> error</li><li>Test that the 21st request in a minute is refused</li></ul>'),
+    tool('pen', 'Edit', 'src/api/upload.ts <span class="add">+6</span> <span class="rem">&minus;2</span>'),
+    tool('file', 'Write', 'src/api/rateLimit.ts <span class="add">+18</span>'),
+    tool('term', 'Bash', 'pnpm test upload &middot; <span class="ok">12 passed</span>'),
+    a('<p>Done. Free keys now get 20 uploads a minute, Pro 120 and Team 600. The new test sends 21 requests and expects the last one to get a 429.</p>'),
+    u('Nice. Can the limits come from the billing plan config instead?'),
+    a("<p>Yes. I'll read the plan config first.</p>"),
+    `<div class="tool"><span class="spin"></span><span class="k">Read</span><span>src/billing/plans.ts</span></div>`,
+  ].join('');
+}
+
+function draw(win, rules, t, screen) {
+  const A = t.anchors, T = t.tokens, b = t.backdrop || {};
+  const glass = b.scene ? (b.glass === false ? null : b.glass || {}) : null;
+  const vars = {
+    '--s0': A['surface-0'], '--s1': A['surface-1'], '--s2': A['surface-2'], '--s3': A['surface-3'], '--tp': A['text-primary'], '--ts': A['text-secondary'], '--tm': A['text-muted'],
+    '--ac': T.accent, '--acf': T.accentFill, '--onac': T.onAccent, '--dg': T.danger, '--sc': T.success, '--wn': T.warning, '--pr': T.pro, '--add': T.added, '--rem': T.removed,
+    '--wline': `color-mix(in srgb,${A['text-primary']} 11%,transparent)`, '--pane': screen === 'chat' ? '280px' : '500px',
+    '--glass': glass ? `color-mix(in srgb,${glass.tint || A['surface-1']} ${Math.round((glass.opacity ?? .6) * 100)}%,transparent)` : 'transparent', '--blur': `${glass ? glass.blur ?? 16 : 0}px`,
+  };
+  for (const [k, v] of Object.entries(vars)) win.style.setProperty(k, v);
+  win.className = 'win' + (b.scene ? ' glass' : '');
+  rules.textContent = rulesFor(t);
+  win.innerHTML = `<div class="bd">${backdropHtml(t)}</div>
+    <aside class="side"><div class="lights"><i></i><i></i><i></i></div>
+      <div class="nav">${ico('plus')}New session</div><div class="nav">${ico('search')}Search</div><div class="nav">${ico('box')}Artifacts</div><div class="nav">${ico('clock')}Scheduled</div><div class="nav">${ico('plug')}Plugins</div>
+      <div class="grp">api-server</div><div class="sess on">Rate limit uploads</div><div class="sess">Fix flaky auth test</div><div class="sess">Bump to Node 24</div><div class="sess">Draft release notes</div>
+      <div class="me"><i>Y</i>You &middot; Max</div></aside>
+    <main class="main"><div class="mhead"><span class="t">Rate limit uploads</span>${ico('down')}<span class="r">${ico('share')}${ico('list')}${ico('panel')}</span></div>
+      <div class="feed"><div class="col">${feed(t)}</div></div>
+      <div class="compose"><div class="box">Reply to Claude<div class="row">${ico('plus')}<span>Opus 5.5</span><span>Auto</span><span class="send">${ico('up')}</span></div></div></div></main>
+    <aside class="pane">${pane(screen)}</aside>`;
+}
+
+// Scales the 1280 by 800 drawing to its stage's width.
+function fit(stage, win) {
+  new ResizeObserver(() => { win.style.transform = `scale(${stage.clientWidth / 1280})`; }).observe(stage);
+}
+
+// A small drawing of a theme: its sidebar, a user bubble, the accent, two text lines.
+function mini(t) {
+  const A = t.anchors, u = list(t.style.UserMessage)[0] || {};
+  const bub = u.backgroundColor && u.backgroundColor.startsWith('#') ? u.backgroundColor : A['surface-2'];
+  return `<span class="mini" aria-hidden="true" style="background:${A['surface-1']}"><i class="m-side" style="background:${A['surface-0']}"></i><i class="m-bub" style="background:${bub}"></i><i class="m-ac" style="background:${t.tokens.accent}"></i><i class="m-tx" style="top:58%;width:46%;background:${A['text-primary']}"></i><i class="m-tx" style="top:70%;width:36%;background:${A['text-primary']}"></i></span>`;
+}
+
+// A strip of the theme's main colors, as an Atlas card shows its palette.
+function strip(t) {
+  const A = t.anchors, T = t.tokens;
+  return `<span class="pstrip" aria-hidden="true">${[A['surface-1'], A['text-primary'], T.accent, T.danger, T.success, T.warning, T.pro, T.added].map(c => `<i style="background:${c}"></i>`).join('')}</span>`;
+}
+
+window.Win = { esc, ico, draw, fit, mini, strip };
+})();
+</script>
+<script>
+// The catalog with search, filters, counts, and sorts; the live list; the arrow keys and
+// shortcuts; the right-edge drawers; the theme editor; and the copy of /look <id>. The page
+// passes its own elements and draws its own header in onShow.
+(() => {
+const { esc, ico, draw, fit } = Win;
+
+// OKLCH, to sort colors into hue families as Ghostty Atlas does.
+const lin = c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+function oklch(hex) {
+  if (!/^#[0-9a-f]{6}/i.test(hex)) return { L: 0, C: 0, H: 0 };
+  const [r, g, b] = [1, 3, 5].map(i => lin(parseInt(hex.slice(i, i + 2), 16) / 255));
+  const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b);
+  const m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b);
+  const s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+  const L = .2104542553 * l + .7936177850 * m - .0040720468 * s;
+  const A = 1.9779984951 * l - 2.4285922050 * m + .4505937099 * s;
+  const B = .0259040371 * l + .7827717662 * m - .8086757660 * s;
+  return { L, C: Math.hypot(A, B), H: (Math.atan2(B, A) * 180 / Math.PI + 360) % 360 };
+}
+const HUES = [['Red', 0, 45], ['Orange', 45, 80], ['Yellow', 80, 120], ['Green', 120, 170], ['Cyan', 170, 235], ['Blue', 235, 285], ['Purple', 285, 330], ['Pink', 330, 361]];
+const family = (hex, min) => { const o = oklch(hex); return o.C < min ? 'Neutral' : HUES.find(([, a, b]) => o.H >= a && o.H < b)[0]; };
+const COLORS = ['Neutral', ...HUES.map(h => h[0])];
+const DOT = { Neutral: '#8a8f98', Red: '#e5484d', Orange: '#f76b15', Yellow: '#ffc53d', Green: '#46a758', Cyan: '#00a2c7', Blue: '#3e63dd', Purple: '#8e4ec6', Pink: '#d6409f' };
+// The ghostty group comes from the iTerm2 Color Schemes collection, which Ghostty itself uses.
+const SOURCES = { original: 'Originals', editor: 'Editor Themes', ghostty: 'iTerm2 Color Schemes' };
+const SHORT = { original: 'Original', editor: 'Editor Theme', ghostty: 'iTerm2' };
+
+THEMES.forEach((t, i) => {
+  t._n = i + 1;
+  t._src = SOURCES[t.group];
+  t._short = SHORT[t.group];
+  // Stand-in until the build data stops calling these Ghostty themes.
+  if (t.group === 'ghostty') t.tagline = t.tagline.replace(/^Ghostty's (.+?) terminal theme/, '$1 from the iTerm2 Color Schemes collection');
+  t._mode = t.mode === 'light' ? 'Light' : 'Dark';
+  t._tint = family(t.anchors['surface-1'], .015);
+  t._accent = family(t.tokens.accent, .04);
+});
+
+const FACETS = [
+  { key: 'source', label: 'Source', of: t => t._src, options: Object.values(SOURCES) },
+  { key: 'mode', label: 'Appearance', of: t => t._mode, options: ['Dark', 'Light'] },
+  { key: 'tint', label: 'Background Tint', of: t => t._tint, options: COLORS, dots: true },
+  { key: 'accent', label: 'Accent Color', of: t => t._accent, options: COLORS, dots: true },
+];
+// The list is alphabetical by default; Catalog Order is the one other sort.
+const SORTS = [['name', 'Alphabetical'], ['catalog', 'Catalog Order']];
+const ORDER = {
+  name: (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }),
+  catalog: (a, b) => a._n - b._n,
+};
+const ROLES = [['surface-0', 'Sidebar'], ['surface-1', 'Background'], ['surface-2', 'Raised'], ['surface-3', 'Selected'], ['text-primary', 'Text'], ['text-secondary', 'Secondary Text'], ['text-muted', 'Muted Text'], ['accent', 'Accent'], ['accentFill', 'Accent Fill'], ['onAccent', 'Text on Accent'], ['added', 'Added Lines'], ['removed', 'Removed Lines']];
+const isAnchor = k => k.startsWith('surface') || k.startsWith('text');
+const get = (t, k) => (isAnchor(k) ? t.anchors : t.tokens)[k];
+
+// Background and message-shape presets, reused from the hand-made looks and drawn in the custom theme's colors.
+const isHex = h => /^#[0-9a-f]{6}/i.test(h);
+const mix = (a, b, p) => {
+  if (!isHex(a) || !isHex(b)) return b;
+  const [x, y] = [a, b].map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+  return '#' + x.map((v, i) => Math.round(v * p + y[i] * (1 - p)).toString(16).padStart(2, '0')).join('');
+};
+const byId = id => THEMES.find(t => t.id === id);
+const pattern = (from, colors) => {
+  const v = byId(from).backdrop.vector;
+  return { backdrop: { vector: { ...v, paths: v.paths.map((p, i) => ({ ...p, color: colors[Math.min(i, colors.length - 1)] })) } } };
+};
+const faint = (A, p) => mix(A['text-primary'], A['surface-1'], p);
+const BACKDROPS = [
+  { key: 'own', label: 'Theme Default' },
+  { key: 'plain', label: 'Plain', make: () => ({}), says: () => 'none, a plain background' },
+  { key: 'glow', label: 'Soft Glow', make: (A, T) => ({ backdrop: { gradient: { shape: 'radial', stops: [{ at: 0, color: mix(T.accent, A['surface-1'], .14) }, { at: 1, color: A['surface-1'] }] } } }),
+    says: m => `a radial glow from ${m.backdrop.gradient.stops[0].color} at the center to ${m.backdrop.gradient.stops[1].color} at the edges` },
+  { key: 'fade', label: 'Fade', make: (A, T) => ({ backdrop: { gradient: { angle: 180, stops: [{ at: 0, color: A['surface-1'] }, { at: 1, color: mix(T.accent, A['surface-1'], .12) }] } } }),
+    says: m => `a top-to-bottom fade from ${m.backdrop.gradient.stops[0].color} to ${m.backdrop.gradient.stops[1].color}` },
+  { key: 'grid', label: 'Grid', from: 'blueprint', make: A => pattern('blueprint', [faint(A, .05), faint(A, .09)]) },
+  { key: 'diamonds', label: 'Diamonds', from: 'midnight-library', make: A => pattern('midnight-library', [faint(A, .07)]) },
+  { key: 'waves', label: 'Waves', from: 'kanagawa', make: A => pattern('kanagawa', [faint(A, .08)]) },
+  { key: 'contours', label: 'Contours', from: 'trailhead', make: A => pattern('trailhead', [faint(A, .08)]) },
+  { key: 'aurora', label: 'Aurora (Animated)', from: 'aurora', make: A => ({ backdrop: { scene: 'aurora', glass: { blur: 24, tint: A['surface-1'], opacity: .62 } }, scene: byId('aurora').scene }),
+    says: m => `the animated aurora scene from the look aurora, under frosted glass tinted ${m.backdrop.glass.tint} at 62 percent` },
+];
+const bgSays = (bd, m) => bd.says ? bd.says(m) : `the ${bd.label.toLowerCase()} pattern from the look ${bd.from}, drawn in ${[...new Set(m.backdrop.vector.paths.map(p => p.color))].join(' and ')}`;
+const SHAPES = [
+  { key: 'own', label: 'Theme Default' },
+  { key: 'square', label: 'Square', r: 0 },
+  { key: 'soft', label: 'Soft', r: 6 },
+  { key: 'round', label: 'Rounded', r: 12 },
+  { key: 'pill', label: 'Pill', r: 22 },
+  { key: 'bubble', label: 'Speech Bubble', r: [16, 16, 4, 16] },
+  { key: 'tab', label: 'Tab', r: [4, 18, 18, 18] },
+];
+const shapeSays = s => Array.isArray(s.r)
+  ? `${s.label}, corners of ${s.r.slice(0, 3).join(', ')}, and ${s.r[3]} pixels (top left, top right, bottom right, bottom left)`
+  : `${s.label}, corners of ${s.r} pixels`;
+
+function init(o) {
+  const state = { q: '', sel: Object.fromEntries(FACETS.map(f => [f.key, new Set()])), sort: 'name', id: THEMES[0].id, screen: 'chat', edits: {}, names: {}, looks: {}, visible: THEMES };
+  const base = () => THEMES.find(t => t.id === state.id);
+  const lookOf = id => state.looks[id] || { bg: 'own', shape: 'own' };
+  const isCustom = id => Boolean(state.edits[id]) || lookOf(id).bg !== 'own' || lookOf(id).shape !== 'own';
+  const edited = t => {
+    const out = { ...t, anchors: { ...t.anchors }, tokens: { ...t.tokens } };
+    for (const [k, v] of Object.entries(state.edits[t.id] || {})) (isAnchor(k) ? out.anchors : out.tokens)[k] = v;
+    const lk = lookOf(t.id), bd = BACKDROPS.find(b => b.key === lk.bg), sh = SHAPES.find(s => s.key === lk.shape);
+    if (bd.make) { const m = bd.make(out.anchors, out.tokens); out.backdrop = m.backdrop; out.scene = m.scene; }
+    if (sh.r !== undefined) {
+      const round = r => [].concat(r ?? {}).map(x => ({ ...x, radius: sh.r }));
+      out.style = { ...t.style, UserMessage: round(t.style.UserMessage) };
+      if (t.style.AssistantMessage) out.style.AssistantMessage = round(t.style.AssistantMessage);
+    }
+    return out;
+  };
+  const matchQ = t => !state.q || t.name.toLowerCase().includes(state.q) || t.id.includes(state.q);
+  const matchF = (t, except) => FACETS.every(f => f.key === except || !state.sel[f.key].size || state.sel[f.key].has(f.of(t)));
+  const active = () => FACETS.reduce((n, f) => n + state.sel[f.key].size, 0);
+
+  // The list redraws on every keystroke and filter change, so it always shows the matches.
+  function renderList() {
+    const v = THEMES.filter(t => matchQ(t) && matchF(t)).sort(ORDER[state.sort]);
+    state.visible = v;
+    o.list.innerHTML = v.length
+      ? v.map(t => `<li><button type="button" class="trow" data-id="${t.id}" aria-current="${t.id === state.id}">${o.row(t)}</button></li>`).join('')
+      : `<li class="empty"><p>No themes match${state.q ? ` “${esc(state.q)}”` : ''} with these filters.</p><button type="button" class="btn" data-clear>Clear Search and Filters</button></li>`;
+    o.count.textContent = o.countText ? o.countText(v.length, THEMES.length) : v.length === THEMES.length ? `${THEMES.length} themes` : `${v.length} of ${THEMES.length} themes`;
+    const k = active();
+    o.filterButton.querySelector('[data-badge]').textContent = k ? String(k) : '';
+    o.filterButton.setAttribute('aria-label', k ? `Filter, ${k} active` : 'Filter');
+    updateCounts();
+    o.onList?.(state);
+  }
+
+  // The filter drawer: every option shows how many themes it would match with the search and the other filters.
+  const fd = o.filterDialog;
+  fd.innerHTML = `<div class="dr">
+    <header class="dr-head"><h2 id="fd-title">Filters</h2><button type="button" class="icon" data-close aria-label="Close Filters" title="Close Filters">${ico('x')}</button></header>
+    <div class="dr-body">
+      <label class="field"><span>Sort</span><select data-sort>${SORTS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>
+      ${FACETS.map(f => `<fieldset><legend>${f.label}</legend>${f.options.map(op => `<label class="opt"><input type="checkbox" data-facet="${f.key}" value="${op}">${f.dots ? `<i class="dot" style="background:${DOT[op]}"></i>` : ''}<span>${op}</span><span class="n" data-n="${f.key}|${op}"></span></label>`).join('')}</fieldset>`).join('')}
+    </div>
+    <footer class="dr-foot"><button type="button" class="btn" data-reset>Reset Filters</button><button type="button" class="btn primary" data-close data-show></button></footer>
+  </div>`;
+  fd.setAttribute('aria-labelledby', 'fd-title');
+  function updateCounts() {
+    for (const f of FACETS) {
+      const pool = THEMES.filter(t => matchQ(t) && matchF(t, f.key));
+      for (const op of f.options) {
+        const n = pool.filter(t => f.of(t) === op).length;
+        const cell = fd.querySelector(`[data-n="${f.key}|${op}"]`);
+        cell.textContent = n;
+        cell.closest('.opt').dataset.zero = n === 0 && !state.sel[f.key].has(op);
+      }
+    }
+    fd.querySelector('[data-show]').textContent = `Show ${state.visible.length} Themes`;
+  }
+  fd.addEventListener('change', e => {
+    const box = e.target.closest('[data-facet]');
+    if (box) { const s = state.sel[box.dataset.facet]; box.checked ? s.add(box.value) : s.delete(box.value); renderList(); }
+    if (e.target.matches('[data-sort]')) { state.sort = e.target.value; renderList(); }
+  });
+  fd.addEventListener('click', e => {
+    if (e.target.closest('[data-reset]')) { FACETS.forEach(f => state.sel[f.key].clear()); fd.querySelectorAll('[data-facet]').forEach(b => { b.checked = false; }); renderList(); }
+  });
+
+  // Right-edge drawers: Escape, an outside click, or Close shuts them, and focus goes back to the opener.
+  function drawer(dialog, opener) {
+    opener.addEventListener('click', () => { dialog.showModal(); opener.setAttribute('aria-expanded', 'true'); });
+    dialog.addEventListener('click', e => {
+      const r = dialog.getBoundingClientRect();
+      const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      if (outside || e.target.closest('[data-close]')) dialog.close();
+    });
+    dialog.addEventListener('close', () => { opener.setAttribute('aria-expanded', 'false'); opener.focus(); });
+  }
+  drawer(fd, o.filterButton);
+
+  // The color editor, in a drawer or inline. Edits repaint this preview only.
+  const ed = o.editor;
+  const opts = ROLES.map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
+  ed.innerHTML = `<label class="ed-name"><span>Theme Name</span><input type="text" data-name spellcheck="false" maxlength="40"></label>
+    <label class="field"><span>Background</span><select data-bg>${BACKDROPS.map(b => `<option value="${b.key}">${b.label}</option>`).join('')}</select></label>
+    <label class="field"><span>Message Shape</span><select data-shape>${SHAPES.map(s => `<option value="${s.key}">${s.label}</option>`).join('')}</select></label>
+    <div class="ed-rows">${ROLES.map(([k, l]) => `<div class="ed-row"><input type="color" id="ed-${k}" data-role="${k}"><label for="ed-${k}">${l}</label><input type="text" class="hex" data-hex="${k}" aria-label="${l} Hex Value" spellcheck="false" maxlength="7"></div>`).join('')}</div>
+    <div class="ed-swap"><span class="ed-sub">Swap Two Colors</span><select data-a aria-label="First Color">${opts}</select><select data-b aria-label="Second Color">${opts}</select><button type="button" class="btn" data-swap>${ico('swap')}Swap</button></div>
+    <div class="ed-prompt"><span class="ed-sub">Prompt</span><textarea data-prompt readonly rows="7" aria-label="Prompt for Your Custom Theme"></textarea>
+    <p class="ed-note">Paste it into any Claude Code session to save this theme under your name and switch to it.</p>
+    <div class="ed-acts"><button type="button" class="btn primary" data-copy-prompt>${ico('copy')}<span data-label>Copy Prompt</span></button><button type="button" class="btn" data-unedit>${ico('reset')}Reset Changes</button></div></div>`;
+  ed.querySelector('[data-b]').value = 'surface-1';
+  const setEdit = (k, v) => { (state.edits[state.id] ||= {})[k] = v; show(); };
+  ed.addEventListener('input', e => {
+    if (e.target.matches('[data-name]')) { state.names[state.id] = e.target.value; show(); }
+    if (e.target.matches('[data-role]')) setEdit(e.target.dataset.role, e.target.value);
+    if (e.target.matches('[data-hex]') && /^#[0-9a-f]{6}$/i.test(e.target.value)) setEdit(e.target.dataset.hex, e.target.value.toLowerCase());
+  });
+  ed.addEventListener('change', e => {
+    const k = e.target.matches('[data-bg]') ? 'bg' : e.target.matches('[data-shape]') ? 'shape' : null;
+    if (k) { state.looks[state.id] = { ...lookOf(state.id), [k]: e.target.value }; show(); }
+  });
+  ed.addEventListener('click', e => {
+    if (e.target.closest('[data-swap]')) {
+      const a = ed.querySelector('[data-a]').value, b = ed.querySelector('[data-b]').value, t = edited(base());
+      const va = get(t, a), vb = get(t, b);
+      state.edits[state.id] = { ...state.edits[state.id], [a]: vb, [b]: va };
+      show();
+    }
+    if (e.target.closest('[data-unedit]')) { delete state.edits[state.id]; delete state.names[state.id]; delete state.looks[state.id]; show(); }
+    if (e.target.closest('[data-copy-prompt]')) copyText(prompt(), e.target.closest('button'), ed.querySelector('[data-prompt]'), 'Copied Prompt', () => 'Copy Prompt');
+  });
+  // The custom theme's name, and the prompt that saves and applies it with every color spelled out,
+  // plus the background and message shape when they differ from the base look's own.
+  const nameOf = b => (state.names[b.id] || '').trim() || `${b.name} Custom`;
+  function prompt() {
+    const b = base(), t = edited(b), lk = lookOf(b.id);
+    const bd = BACKDROPS.find(x => x.key === lk.bg), sh = SHAPES.find(x => x.key === lk.shape);
+    const extra = [
+      bd.make && `- Background: ${bd.label}, ${bgSays(bd, bd.make(t.anchors, t.tokens))}`,
+      sh.r !== undefined && `- Message shape: ${shapeSays(sh)}, on user and assistant messages`,
+    ].filter(Boolean);
+    return [`Save a custom Claude Desktop look named "${nameOf(b)}" with the theme-switcher mod, based on the look ${b.id}, and switch to it. Use these colors:`,
+      ...ROLES.map(([k, l]) => `- ${l} (${k}): ${get(t, k)}`),
+      ...(extra.length ? ['Keep the rest of its look, with these changes:', ...extra] : [])].join('\n');
+  }
+  if (o.editorDialog) drawer(o.editorDialog, o.editorButton);
+
+  // Copies text and says so on the button. A refused clipboard selects the text in a field for Command-C.
+  async function copyText(text, button, field, done, idle) {
+    const label = button.querySelector('[data-label]');
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch { ok = false; }
+    if (!ok) { field.hidden = false; field.value = text; field.focus(); field.select(); }
+    label.textContent = ok ? done : 'Press ⌘C to Copy';
+    clearTimeout(button._t);
+    button._t = setTimeout(() => { button._t = 0; label.textContent = idle(); if (field === o.fallback) field.hidden = true; }, 2500);
+  }
+  // Use copies /look <id>; once the colors are edited it copies the custom theme's prompt instead.
+  const useLabel = () => (isCustom(state.id) ? 'Copy Custom Prompt' : 'Use This Theme');
+  o.use.addEventListener('click', () => {
+    if (isCustom(state.id)) copyText(prompt(), o.use, o.fallback, 'Copied Prompt', useLabel);
+    else copyText(`/look ${state.id}`, o.use, o.fallback, `Copied /look ${state.id}`, useLabel);
+  });
+
+  function show(scroll) {
+    const b = base(), t = edited(b);
+    o.list.querySelectorAll('.trow').forEach(r => r.setAttribute('aria-current', r.dataset.id === state.id ? 'true' : 'false'));
+    if (scroll) reveal();
+    draw(o.win, o.rules, t, state.screen);
+    const custom = isCustom(b.id);
+    ed.querySelector('[data-bg]').value = lookOf(b.id).bg;
+    ed.querySelector('[data-shape]').value = lookOf(b.id).shape;
+    o.use.title = custom ? `Copies a prompt that saves your colors as "${nameOf(b)}"` : `Copies /look ${b.id} for any Claude Code session`;
+    if (!o.use._t) o.use.querySelector('[data-label]').textContent = useLabel();
+    const nm = ed.querySelector('[data-name]');
+    nm.placeholder = `${b.name} Custom`;
+    if (document.activeElement !== nm) nm.value = state.names[b.id] || '';
+    ed.querySelector('[data-prompt]').value = prompt();
+    for (const [k] of ROLES) {
+      const v = get(t, k);
+      ed.querySelector(`[data-role="${k}"]`).value = /^#[0-9a-f]{6}$/i.test(v) ? v : '#000000';
+      const hex = ed.querySelector(`[data-hex="${k}"]`);
+      if (document.activeElement !== hex) hex.value = v;
+    }
+    o.onShow(t, b, custom, state);
+    if (location.hash.slice(1) !== b.id) history.replaceState(null, '', '#' + b.id);
+  }
+  // Scrolls the list, never the page, just far enough to show the chosen row.
+  function reveal() {
+    const row = o.list.querySelector('[aria-current=true]'), L = o.list;
+    if (!row) return;
+    const top = row.offsetTop - 4, bottom = row.offsetTop + row.offsetHeight + 4;
+    if (top < L.scrollTop) L.scrollTop = top;
+    else if (bottom > L.scrollTop + L.clientHeight) L.scrollTop = bottom - L.clientHeight;
+  }
+  const pick = (id, scroll) => { state.id = id; show(scroll); };
+  const step = d => {
+    const v = state.visible;
+    if (!v.length) return;
+    const i = v.findIndex(t => t.id === state.id);
+    pick(v[i < 0 ? (d > 0 ? 0 : v.length - 1) : (i + d + v.length) % v.length].id, true);
+  };
+
+  o.search.placeholder = 'Search Themes';
+  o.search.addEventListener('input', () => { state.q = o.search.value.trim().toLowerCase(); renderList(); });
+  o.list.addEventListener('click', e => {
+    const r = e.target.closest('.trow');
+    if (r) pick(r.dataset.id);
+    if (e.target.closest('[data-clear]')) {
+      o.search.value = ''; state.q = '';
+      FACETS.forEach(f => state.sel[f.key].clear()); fd.querySelectorAll('[data-facet]').forEach(x => { x.checked = false; });
+      renderList(); o.search.focus();
+    }
+  });
+  o.prev?.addEventListener('click', () => step(-1));
+  o.next?.addEventListener('click', () => step(1));
+  const tabs = [...o.tabs.querySelectorAll('[role=tab]')];
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(x => x.setAttribute('aria-selected', x === tab ? 'true' : 'false'));
+    state.screen = tab.dataset.screen; show();
+  }));
+
+  // Up and Down step through the list, from the search field too; Left and Right step outside text fields.
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); o.search.focus(); o.search.select(); return; }
+    if (e.metaKey || e.ctrlKey || e.altKey || document.querySelector('dialog[open]')) return;
+    const inSearch = e.target === o.search;
+    if (!inSearch && e.target.closest('input,select,textarea')) return;
+    // F opens the Filter drawer from anywhere but a text field. It needs no modifier, so no Firefox shortcut takes it.
+    if (!inSearch && e.key.toLowerCase() === 'f') { e.preventDefault(); o.filterButton.click(); return; }
+    const d = { ArrowDown: 1, ArrowUp: -1, ArrowRight: inSearch ? 0 : 1, ArrowLeft: inSearch ? 0 : -1 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    step(d);
+  });
+
+  fit(o.stage, o.win);
+  const fromHash = () => { const id = location.hash.slice(1); if (THEMES.some(t => t.id === id)) state.id = id; renderList(); show(true); };
+  addEventListener('hashchange', fromHash);
+  fromHash();
+  return { state, step, pick };
+}
+
+window.Lab = { init, SOURCES };
+})();
+</script>
+<script>
+addEventListener('DOMContentLoaded', () => {
+const $ = id => document.getElementById(id);
+const { esc, ico, mini } = Win;
+$('custom').innerHTML = ico('palette') + 'Customize';
+$('use').innerHTML = ico('copy') + '<span data-label>Use This Theme</span>';
+$('prev').innerHTML = ico('up'); $('next').innerHTML = `<span style="display:inline-flex;transform:rotate(180deg)">${ico('up')}</span>`;
+$('ed-x').innerHTML = ico('x');
+Lab.init({
+  list: $('list'), row: t => `${mini(t)}<span class="nm">${esc(t.name)}</span>`,
+  countText: (shown, total) => shown === total ? String(total) : `${shown} of ${total}`,
+  search: $('q'), count: $('count'), filterButton: $('filter'), filterDialog: $('filters'),
+  editor: $('ed'), editorDialog: $('editor'), editorButton: $('custom'),
+  use: $('use'), fallback: $('fallback'), tabs: document.querySelector('.seg'), prev: $('prev'), next: $('next'),
+  stage: $('stage'), win: $('win'), rules: $('rules'),
+  onShow(t, base, edited) {
+    $('name').textContent = base.name; $('tagline').textContent = base.tagline; $('tagline').title = base.tagline;
+    $('meta').innerHTML = `${base._src} · ${base._mode}${edited ? ' <span class="edited">Edited</span>' : ''}`;
+  },
+});
+});
+</script>
+</body>
+</html>
