@@ -8,11 +8,11 @@ The Theme Lab shows each of its 656 themes on a drawn desktop window: a conversa
 
 ## Add the mod
 
-The `theme-switcher` mod adds the `/look` command to Claude Code. Install it from a terminal:
+The `theme-lab` mod adds the `/look` command to Claude Code. Install it from a terminal:
 
 ```sh
 claude plugin marketplace add rvanhorn/Claude-Theme-Lab
-claude plugin install theme-switcher@claude-themes
+claude plugin install theme-lab@claude-themes
 ```
 
 Then start a new session in the desktop app's Code tab.
@@ -25,7 +25,7 @@ To get new themes later:
 
 ```sh
 claude plugin marketplace update claude-themes
-claude plugin update theme-switcher@claude-themes
+claude plugin update theme-lab@claude-themes
 ```
 
 ## Run the Theme Lab locally
@@ -45,7 +45,7 @@ bun run lab
 - `themes/themes.ts` holds the hand-made themes: colors for `makeColors`, a backdrop, and message styles.
 - `themes/import-ghostty.ts` reads Ghostty's theme files into `themes/ghostty.json`; `themes/ghostty.ts` converts them into themes. Run `bun themes/import-ghostty.ts` after a Ghostty update, then `bun run build`.
 - `site/template.html` is the Theme Lab page. The build inlines the themes into `site/index.html`.
-- `mod/` is the `theme-switcher` mod. The build writes its themes to `mod/hooks/looks.gen.ts`; commit that file with the theme change.
+- `mod/` is the `theme-lab` mod. The build writes its themes to `mod/hooks/looks.gen.ts`; commit that file with the theme change.
 
 ```sh
 bun install
@@ -61,9 +61,13 @@ To try a local change to the mod, add this folder as the marketplace instead:
 
 ```sh
 claude plugin marketplace add ./
-claude plugin install theme-switcher@claude-themes
+claude plugin install theme-lab@claude-themes
 ```
 
-After a change, raise the version in `mod/.claude-plugin/plugin.json`, run `bun run build`, then `claude plugin marketplace update claude-themes` and `claude plugin update theme-switcher@claude-themes`. The update skips a plugin whose version hasn't changed.
+After a change, raise the version in `mod/.claude-plugin/plugin.json`, run `bun run build`, then `claude plugin marketplace update claude-themes` and `claude plugin update theme-lab@claude-themes`. The update skips a plugin whose version hasn't changed.
 
 Each push to `main` builds the site and deploys it to GitHub Pages.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

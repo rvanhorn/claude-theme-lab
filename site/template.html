@@ -664,7 +664,7 @@ function init(o) {
       bd.make && `- Background: ${bd.label}, ${bgSays(bd, bd.make(t.anchors, t.tokens))}`,
       sh.r !== undefined && `- Message shape: ${shapeSays(sh)}, on user and assistant messages`,
     ].filter(Boolean);
-    return [`Save a custom Claude Desktop look named "${nameOf(b)}" with the theme-switcher mod, based on the look ${b.id}, and switch to it. Use these colors:`,
+    return [`Save a custom Claude Desktop look named "${nameOf(b)}" with the theme-lab mod, based on the look ${b.id}, and switch to it. Use these colors:`,
       ...ROLES.map(([k, l]) => `- ${l} (${k}): ${get(t, k)}`),
       ...(extra.length ? ['Keep the rest of its look, with these changes:', ...extra] : [])].join('\n');
   }

@@ -3,7 +3,7 @@
   "owner": { "name": "Richard Van Horn" },
   "plugins": [
     {
-      "name": "theme-switcher",
+      "name": "theme-lab",
       "source": "./mod",
       "description": "Switch the Desktop look with /look <id>; the pick carries to new sessions."
     }

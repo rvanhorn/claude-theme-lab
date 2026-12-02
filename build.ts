@@ -1,7 +1,7 @@
 // Runs makeColors on every theme, stops on a hand-tuned one Desktop would refuse to
 // paint and drops a Ghostty one, then writes site/index.html from site/template.html
-// with the themes inlined, and mod/hooks/looks.gen.ts, the looks the theme-switcher
-// mod sets.
+// with the themes inlined, and mod/hooks/looks.gen.ts, the looks the theme-lab mod
+// sets.
 import type { ThemeSetArgs } from 'claude-code'
 
 import { ghosttyThemes } from './themes/ghostty.ts'
