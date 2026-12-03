@@ -551,6 +551,75 @@
    "#73fa91"
   ]
  },
+ "Alpine Milk": {
+  "background": "#fafafa",
+  "foreground": "#333940",
+  "selection": "#d6e6f7",
+  "palette": [
+   "#333940",
+   "#c94f46",
+   "#4a9256",
+   "#b28422",
+   "#3d7cc9",
+   "#8a5fb0",
+   "#2e8fa0",
+   "#b1b4b8",
+   "#757d86",
+   "#e0655b",
+   "#58ab66",
+   "#c9982e",
+   "#5292dd",
+   "#a075c6",
+   "#3ba6b8",
+   "#ffffff"
+  ]
+ },
+ "AlxPro Dark": {
+  "background": "#000000",
+  "foreground": "#ededed",
+  "selection": "#19334d",
+  "palette": [
+   "#1f1f1f",
+   "#ff6166",
+   "#62c073",
+   "#f2a20d",
+   "#52a8ff",
+   "#bf7af0",
+   "#0bc6b4",
+   "#d4d4d4",
+   "#8f8f8f",
+   "#ff8a8e",
+   "#8bd99a",
+   "#ffc53d",
+   "#8cc8ff",
+   "#d6a6f7",
+   "#4edbcb",
+   "#ffffff"
+  ]
+ },
+ "AlxPro Light": {
+  "background": "#ffffff",
+  "foreground": "#171717",
+  "selection": "#d9e8f9",
+  "palette": [
+   "#171717",
+   "#cb2a2e",
+   "#287a3a",
+   "#a35200",
+   "#0068d6",
+   "#781fbb",
+   "#08796e",
+   "#a1a1a1",
+   "#666666",
+   "#e1292f",
+   "#358443",
+   "#b45e00",
+   "#1072e2",
+   "#9d4ddb",
+   "#0c8378",
+   "#d4d4d4"
+  ]
+ },
  "Amber CRT Retro": {
   "background": "#1a1200",
   "foreground": "#ffb000",
@@ -572,6 +641,52 @@
    "#ffc266",
    "#ffe3b0",
    "#fff0d6"
+  ]
+ },
+ "Analog Heartbeat": {
+  "background": "#211f1c",
+  "foreground": "#e6ddcb",
+  "selection": "#454034",
+  "palette": [
+   "#302c27",
+   "#c96f64",
+   "#94b26a",
+   "#d9ac63",
+   "#839eb2",
+   "#b28da1",
+   "#7eafa5",
+   "#d6cbb8",
+   "#62594d",
+   "#e57b73",
+   "#b7d36b",
+   "#f2c87b",
+   "#a8c4d6",
+   "#d0a9bd",
+   "#a1d4c5",
+   "#fff0d6"
+  ]
+ },
+ "Analog Heartbeat: Phosphor": {
+  "background": "#101c14",
+  "foreground": "#c5e6ac",
+  "selection": "#344637",
+  "palette": [
+   "#263128",
+   "#a96757",
+   "#79b95d",
+   "#b8a35b",
+   "#7b9c86",
+   "#a28b78",
+   "#73a79b",
+   "#bfcdb2",
+   "#536454",
+   "#d88c73",
+   "#9ce878",
+   "#e9ba69",
+   "#a0c4ab",
+   "#c5ac92",
+   "#95d1bb",
+   "#e7f4d5"
   ]
  },
  "Analyzed Dark": {
@@ -920,8 +1035,8 @@
   ]
  },
  "Atom One Light": {
-  "background": "#f9f9f9",
-  "foreground": "#2a2c33",
+  "background": "#fafafa",
+  "foreground": "#383a42",
   "selection": "#d0dffc",
   "palette": [
    "#000000",
@@ -930,7 +1045,7 @@
    "#d2b67c",
    "#2f5af3",
    "#950095",
-   "#3f953a",
+   "#0184bc",
    "#bbbbbb",
    "#000000",
    "#de3e35",
@@ -938,7 +1053,7 @@
    "#d2b67c",
    "#2f5af3",
    "#a00095",
-   "#3f953a",
+   "#0184bc",
    "#ffffff"
   ]
  },
@@ -1195,6 +1310,75 @@
    "#ffffff"
   ]
  },
+ "Barbenheimer Bunker": {
+  "background": "#14140b",
+  "foreground": "#f2c0d7",
+  "selection": "#f2c0d7",
+  "palette": [
+   "#14140b",
+   "#f672ac",
+   "#a0e0c0",
+   "#f0e0b0",
+   "#a0c0f0",
+   "#d4a8f9",
+   "#a0e0d0",
+   "#e0e0e0",
+   "#af9f94",
+   "#f672ac",
+   "#a0e0c0",
+   "#f0e0b0",
+   "#a0c0f0",
+   "#d4a8f9",
+   "#a0e0d0",
+   "#e0e0e0"
+  ]
+ },
+ "Barbenheimer Dreamhouse": {
+  "background": "#fff8f0",
+  "foreground": "#14140b",
+  "selection": "#14140b",
+  "palette": [
+   "#302820",
+   "#f060a0",
+   "#9bcc6a",
+   "#d1b161",
+   "#7ac1ed",
+   "#ba55d3",
+   "#80cbc4",
+   "#14140b",
+   "#4a443a",
+   "#dc5687",
+   "#86b465",
+   "#d3b363",
+   "#64b5d9",
+   "#9b40b4",
+   "#609e9a",
+   "#000000"
+  ]
+ },
+ "Barbenheimer Nuclear Sunrise": {
+  "background": "#0f0f0a",
+  "foreground": "#ffffff",
+  "selection": "#ffffff",
+  "palette": [
+   "#0f0f0a",
+   "#ff69b4",
+   "#80c0a0",
+   "#c0c080",
+   "#80a0c0",
+   "#c080c0",
+   "#80c0c0",
+   "#d0d0d0",
+   "#eeeeee",
+   "#ff69b4",
+   "#80c0a0",
+   "#c0c080",
+   "#80a0c0",
+   "#c080c0",
+   "#80c0c0",
+   "#e0e0e0"
+  ]
+ },
  "Barrel Cactus": {
   "background": "#145039",
   "foreground": "#fff0d3",
@@ -1239,6 +1423,52 @@
    "#9a9a9d",
    "#a3a3a6",
    "#dadbd6"
+  ]
+ },
+ "Bauhaus Dark": {
+  "background": "#2b2119",
+  "foreground": "#f2f2f2",
+  "selection": "#2e354a",
+  "palette": [
+   "#574d43",
+   "#ff3e42",
+   "#79932d",
+   "#b18201",
+   "#6689cf",
+   "#c661cf",
+   "#099997",
+   "#9a9a9a",
+   "#9a9a9a",
+   "#ff8d84",
+   "#9cb855",
+   "#dea301",
+   "#88adf6",
+   "#ed86f6",
+   "#38bfbc",
+   "#f2f2f2"
+  ]
+ },
+ "Bauhaus Light": {
+  "background": "#e5dbd3",
+  "foreground": "#2b2119",
+  "selection": "#c1bdbe",
+  "palette": [
+   "#2b2119",
+   "#c5031f",
+   "#546903",
+   "#7e5c05",
+   "#4060a3",
+   "#9935a2",
+   "#036d6c",
+   "#afa59e",
+   "#616161",
+   "#8f0113",
+   "#3b4b01",
+   "#5a4100",
+   "#254283",
+   "#790d83",
+   "#034d4d",
+   "#f5ebe3"
   ]
  },
  "Belafonte Day": {
@@ -2989,6 +3219,29 @@
    "#e96700"
   ]
  },
+ "Cobalt Foundry": {
+  "background": "#10151c",
+  "foreground": "#c2cedb",
+  "selection": "#1f3a5c",
+  "palette": [
+   "#1a2129",
+   "#e57373",
+   "#81b366",
+   "#d4a95f",
+   "#4f95e0",
+   "#9d85cf",
+   "#56b3c4",
+   "#a2b0be",
+   "#56626f",
+   "#ef8f8f",
+   "#9cc983",
+   "#e5c07e",
+   "#74aeec",
+   "#b5a0e0",
+   "#78cbda",
+   "#e2eaf2"
+  ]
+ },
  "Cobalt Neon": {
   "background": "#142838",
   "foreground": "#8ff586",
@@ -3124,6 +3377,52 @@
    "#abcde0",
    "#cab8d4",
    "#a4d6d6",
+   "#ffffff"
+  ]
+ },
+ "Code 2026 Dark": {
+  "background": "#121314",
+  "foreground": "#bbbebf",
+  "selection": "#276782",
+  "palette": [
+   "#202122",
+   "#ff7b72",
+   "#7ee787",
+   "#cd9731",
+   "#79c0ff",
+   "#d2a8ff",
+   "#4ec9b0",
+   "#bbbebf",
+   "#555555",
+   "#ffa198",
+   "#91eb99",
+   "#ffa657",
+   "#a5d6ff",
+   "#b267e6",
+   "#71d4c0",
+   "#ffffff"
+  ]
+ },
+ "Code 2026 Light": {
+  "background": "#ffffff",
+  "foreground": "#202020",
+  "selection": "#c2daf5",
+  "palette": [
+   "#f0f1f2",
+   "#cf222e",
+   "#116329",
+   "#953800",
+   "#0550ae",
+   "#8250df",
+   "#116329",
+   "#202020",
+   "#999999",
+   "#cf222e",
+   "#116329",
+   "#953800",
+   "#0550ae",
+   "#8250df",
+   "#116329",
    "#ffffff"
   ]
  },
@@ -4551,6 +4850,29 @@
    "#b4a7eb",
    "#6ce4db",
    "#f1fffb"
+  ]
+ },
+ "Edge Light": {
+  "background": "#fafafa",
+  "foreground": "#4b505b",
+  "selection": "#e3eaf6",
+  "palette": [
+   "#fafafa",
+   "#d05858",
+   "#608e32",
+   "#be7e05",
+   "#5079be",
+   "#b05ccc",
+   "#3a8b84",
+   "#8790a0",
+   "#afb8c2",
+   "#e17373",
+   "#76af6f",
+   "#deb974",
+   "#6996e0",
+   "#bf75d6",
+   "#5dbbc1",
+   "#7e869b"
   ]
  },
  "Eight Hundred": {
@@ -6025,6 +6347,29 @@
    "#ffffff"
   ]
  },
+ "Glacier Mint": {
+  "background": "#f0f9f6",
+  "foreground": "#2f4640",
+  "selection": "#c6ebdd",
+  "palette": [
+   "#2f4640",
+   "#c05045",
+   "#3d9060",
+   "#a48224",
+   "#3f7ab8",
+   "#8858ab",
+   "#26948e",
+   "#acc2ba",
+   "#6c837c",
+   "#d76458",
+   "#4aa971",
+   "#bb9830",
+   "#5190cc",
+   "#9e6ec1",
+   "#32ada6",
+   "#fbfffd"
+  ]
+ },
  "Gleam": {
   "background": "#292d3e",
   "foreground": "#ffffff",
@@ -6395,6 +6740,29 @@
  },
  "Gruber Darker": {
   "background": "#181818",
+  "foreground": "#e4e4ef",
+  "selection": "#ffffff",
+  "palette": [
+   "#181818",
+   "#f43841",
+   "#73c936",
+   "#ffdd33",
+   "#96a6c8",
+   "#9e95c7",
+   "#95a99f",
+   "#e4e4ef",
+   "#52494e",
+   "#ff4f58",
+   "#73c936",
+   "#ffdd33",
+   "#96a6c8",
+   "#afafd7",
+   "#95a99f",
+   "#f5f5f5"
+  ]
+ },
+ "Gruber Darker Legacy": {
+  "background": "#181818",
   "foreground": "#e4e4e4",
   "selection": "#ffffff",
   "palette": [
@@ -6736,6 +7104,29 @@
    "#e795a5",
    "#ebc587",
    "#ffffff"
+  ]
+ },
+ "Hadal Bloom": {
+  "background": "#091923",
+  "foreground": "#d6eaf0",
+  "selection": "#214454",
+  "palette": [
+   "#142a35",
+   "#d97494",
+   "#65bfa7",
+   "#c7b87c",
+   "#6e9cd6",
+   "#a995ed",
+   "#4abfc6",
+   "#bfd6df",
+   "#42606d",
+   "#f3a0bc",
+   "#87e3c2",
+   "#e7d89d",
+   "#94bef6",
+   "#c9b5ff",
+   "#76eaf0",
+   "#f1fcff"
   ]
  },
  "Hardcore": {
@@ -8923,6 +9314,742 @@
    "#bebec1"
   ]
  },
+ "Lumina Aurora Dark": {
+  "background": "#041212",
+  "foreground": "#d6e3e2",
+  "selection": "#1a3e32",
+  "palette": [
+   "#061717",
+   "#d86f66",
+   "#6cd79d",
+   "#e9d487",
+   "#c5d8ed",
+   "#e7ade1",
+   "#84d2db",
+   "#b6c3c2",
+   "#789091",
+   "#e59289",
+   "#a7eac2",
+   "#ffe791",
+   "#d7eaff",
+   "#ffc9f9",
+   "#9decf6",
+   "#d6e3e2"
+  ]
+ },
+ "Lumina Aurora Light": {
+  "background": "#f2faf9",
+  "foreground": "#163236",
+  "selection": "#b9d4c9",
+  "palette": [
+   "#163236",
+   "#942a28",
+   "#026d43",
+   "#9f6116",
+   "#425b7a",
+   "#894c84",
+   "#007386",
+   "#59767b",
+   "#556f71",
+   "#6d2926",
+   "#005734",
+   "#864e01",
+   "#17467d",
+   "#733a6e",
+   "#005d6d",
+   "#77959a"
+  ]
+ },
+ "Lumina Canopy Dark": {
+  "background": "#0c1b10",
+  "foreground": "#d8e3d6",
+  "selection": "#403e24",
+  "palette": [
+   "#0f2014",
+   "#d57068",
+   "#99d0a4",
+   "#d1cca8",
+   "#9acaf1",
+   "#e2acdd",
+   "#86cfd7",
+   "#b8c3b6",
+   "#7c917e",
+   "#e1928b",
+   "#b2ebbd",
+   "#f4e792",
+   "#c0e3ff",
+   "#fdc5f8",
+   "#9fe9f1",
+   "#d8e3d6"
+  ]
+ },
+ "Lumina Canopy Light": {
+  "background": "#f1f9ef",
+  "foreground": "#1e3323",
+  "selection": "#cecda8",
+  "palette": [
+   "#1e3323",
+   "#860c2c",
+   "#337545",
+   "#905705",
+   "#046aa7",
+   "#864c82",
+   "#007184",
+   "#5e7563",
+   "#5b6f5d",
+   "#5b1d26",
+   "#206033",
+   "#764600",
+   "#0e5686",
+   "#70396c",
+   "#005b6b",
+   "#7d9582"
+  ]
+ },
+ "Lumina Cherenkov Dark": {
+  "background": "#021129",
+  "foreground": "#d7e7f5",
+  "selection": "#10325a",
+  "palette": [
+   "#031530",
+   "#db6c64",
+   "#9ad8a6",
+   "#ead293",
+   "#4ca1ff",
+   "#ecafe6",
+   "#8fe7fd",
+   "#b7c6d4",
+   "#738fad",
+   "#e79088",
+   "#b2f3bf",
+   "#ffe6a4",
+   "#90bbee",
+   "#ffcefa",
+   "#bff2ff",
+   "#d7e7f5"
+  ]
+ },
+ "Lumina Cherenkov Light": {
+  "background": "#f5f8ff",
+  "foreground": "#1f2e53",
+  "selection": "#b3d0f4",
+  "palette": [
+   "#1f2e53",
+   "#a32224",
+   "#227a3e",
+   "#a35f00",
+   "#0a4fcc",
+   "#90478a",
+   "#087181",
+   "#5e709b",
+   "#5b6b89",
+   "#792825",
+   "#07652c",
+   "#874e00",
+   "#1d448f",
+   "#793474",
+   "#005c69",
+   "#7c90bc"
+  ]
+ },
+ "Lumina Dusk Dark": {
+  "background": "#1a1825",
+  "foreground": "#e0dcea",
+  "selection": "#4c373f",
+  "palette": [
+   "#1f1c2b",
+   "#d0746c",
+   "#a0d1a9",
+   "#efcb7b",
+   "#9bbef2",
+   "#e1b0dc",
+   "#90cfd7",
+   "#c0bcc9",
+   "#8a8499",
+   "#de958d",
+   "#b9ecc2",
+   "#ffe5ad",
+   "#bdd8ff",
+   "#fcc9f7",
+   "#a9e9f2",
+   "#e0dcea"
+  ]
+ },
+ "Lumina Dusk Light": {
+  "background": "#f6f3fe",
+  "foreground": "#2e2945",
+  "selection": "#d7bcc6",
+  "palette": [
+   "#2e2945",
+   "#872423",
+   "#357545",
+   "#9e611b",
+   "#3163ad",
+   "#874d82",
+   "#007185",
+   "#706b8b",
+   "#69637b",
+   "#622320",
+   "#216033",
+   "#854e07",
+   "#2b5088",
+   "#713a6c",
+   "#005b6c",
+   "#8e8aac"
+  ]
+ },
+ "Lumina Ember Dark": {
+  "background": "#171511",
+  "foreground": "#e4ddd0",
+  "selection": "#46342a",
+  "palette": [
+   "#1c1a15",
+   "#cb7870",
+   "#a9cc97",
+   "#e5cc88",
+   "#94bedc",
+   "#d7a2c6",
+   "#91c7cd",
+   "#c4bdb0",
+   "#8e8577",
+   "#da9890",
+   "#c5e5b5",
+   "#ffe6a2",
+   "#b0d7f4",
+   "#f0bcdf",
+   "#aae1e7",
+   "#e4ddd0"
+  ]
+ },
+ "Lumina Ember Light": {
+  "background": "#f9f4ea",
+  "foreground": "#372b1e",
+  "selection": "#e6bba2",
+  "palette": [
+   "#372b1e",
+   "#811d1d",
+   "#437329",
+   "#a06116",
+   "#256b99",
+   "#96437b",
+   "#007285",
+   "#7a6c5e",
+   "#716657",
+   "#5c1d1b",
+   "#355d20",
+   "#874e01",
+   "#005785",
+   "#783763",
+   "#005c6c",
+   "#9a8b7c"
+  ]
+ },
+ "Lumina Espresso Dark": {
+  "background": "#1e150e",
+  "foreground": "#e5dfd6",
+  "selection": "#45383f",
+  "palette": [
+   "#231911",
+   "#cd766e",
+   "#95d3b1",
+   "#efca86",
+   "#96bfe9",
+   "#dbadd6",
+   "#90cad1",
+   "#c5bfb6",
+   "#938a81",
+   "#db968f",
+   "#b5ebcd",
+   "#ffe4b4",
+   "#b5d8fd",
+   "#f6c6f1",
+   "#a9e4ec",
+   "#e5dfd6"
+  ]
+ },
+ "Lumina Espresso Light": {
+  "background": "#fcf0e3",
+  "foreground": "#39261b",
+  "selection": "#d8bccc",
+  "palette": [
+   "#39261b",
+   "#842120",
+   "#15744d",
+   "#6d4e36",
+   "#2868a3",
+   "#864b81",
+   "#007083",
+   "#7f685c",
+   "#756457",
+   "#5f201e",
+   "#005e3c",
+   "#653400",
+   "#1a5488",
+   "#70386b",
+   "#005a6a",
+   "#9f877a"
+  ]
+ },
+ "Lumina Harbor Dark": {
+  "background": "#0d111d",
+  "foreground": "#dde1eb",
+  "selection": "#423139",
+  "palette": [
+   "#111523",
+   "#d0756c",
+   "#9bd8b4",
+   "#eace8c",
+   "#91c5ea",
+   "#d3a9dd",
+   "#91cfd6",
+   "#bdc1ca",
+   "#808599",
+   "#de968e",
+   "#b9f1d0",
+   "#ffe5a9",
+   "#b1deff",
+   "#ebc4f5",
+   "#aae9f0",
+   "#dde1eb"
+  ]
+ },
+ "Lumina Harbor Light": {
+  "background": "#fbf5ec",
+  "foreground": "#1c2d4f",
+  "selection": "#e3bcce",
+  "palette": [
+   "#1c2d4f",
+   "#8c1c1d",
+   "#19784d",
+   "#a25f06",
+   "#0468a4",
+   "#8b499a",
+   "#046871",
+   "#5b7097",
+   "#5d6b7e",
+   "#651f1d",
+   "#00623c",
+   "#874e00",
+   "#005486",
+   "#713b7d",
+   "#00535a",
+   "#7a8fb8"
+  ]
+ },
+ "Lumina Lagoon Dark": {
+  "background": "#042930",
+  "foreground": "#d7e6e7",
+  "selection": "#0e535a",
+  "palette": [
+   "#042e36",
+   "#d3726a",
+   "#9fd4a9",
+   "#e7cf94",
+   "#8ec3f9",
+   "#e5b0df",
+   "#5ad3d6",
+   "#b7c5c6",
+   "#7d9ba2",
+   "#e0938c",
+   "#b8efc2",
+   "#ffe6a7",
+   "#badcff",
+   "#ffcaf9",
+   "#9fe6e8",
+   "#d7e6e7"
+  ]
+ },
+ "Lumina Lagoon Light": {
+  "background": "#e9fafa",
+  "foreground": "#0b323b",
+  "selection": "#afd3d7",
+  "palette": [
+   "#0b323b",
+   "#8f2121",
+   "#2e6147",
+   "#a1600d",
+   "#185ca9",
+   "#894984",
+   "#006e71",
+   "#507580",
+   "#546f74",
+   "#682220",
+   "#005031",
+   "#874e00",
+   "#154986",
+   "#72366e",
+   "#00585b",
+   "#6f95a0"
+  ]
+ },
+ "Lumina Nebula Dark": {
+  "background": "#161826",
+  "foreground": "#dde1ec",
+  "selection": "#393856",
+  "palette": [
+   "#1a1c2c",
+   "#d57068",
+   "#8fdcba",
+   "#f3c085",
+   "#c6d6e8",
+   "#e5aedf",
+   "#88d2da",
+   "#bdc1cb",
+   "#838ba5",
+   "#e2928a",
+   "#b0f5d5",
+   "#ffdfba",
+   "#d8eaff",
+   "#ffc8f9",
+   "#a1ecf5",
+   "#dde1ec"
+  ]
+ },
+ "Lumina Nebula Light": {
+  "background": "#f8f4ff",
+  "foreground": "#2d2c46",
+  "selection": "#c7c7ef",
+  "palette": [
+   "#2d2c46",
+   "#932222",
+   "#007650",
+   "#955b01",
+   "#3f5777",
+   "#894884",
+   "#016e90",
+   "#6d6d8b",
+   "#676680",
+   "#6c2421",
+   "#005f40",
+   "#7a4a00",
+   "#0e417f",
+   "#72356e",
+   "#005975",
+   "#8c8cab"
+  ]
+ },
+ "Lumina Olive Dark": {
+  "background": "#1a1b0c",
+  "foreground": "#e1dfce",
+  "selection": "#3d4224",
+  "palette": [
+   "#1f200f",
+   "#d3726a",
+   "#b5d5c6",
+   "#ebc27c",
+   "#a2c4f0",
+   "#d5a2d0",
+   "#8bcfd7",
+   "#c1bfae",
+   "#8c8c76",
+   "#e0938c",
+   "#b5f7da",
+   "#ffdea7",
+   "#c4ddff",
+   "#f0bbeb",
+   "#a3e9f2",
+   "#e1dfce"
+  ]
+ },
+ "Lumina Olive Light": {
+  "background": "#f7f6e5",
+  "foreground": "#302e16",
+  "selection": "#c6cda8",
+  "palette": [
+   "#302e16",
+   "#8a1f1f",
+   "#30624e",
+   "#a16010",
+   "#3264a3",
+   "#8e4c89",
+   "#006f83",
+   "#727056",
+   "#6a6b54",
+   "#64201e",
+   "#005139",
+   "#874e00",
+   "#1e508c",
+   "#763a72",
+   "#00596a",
+   "#918f74"
+  ]
+ },
+ "Lumina Oxblood Dark": {
+  "background": "#200f16",
+  "foreground": "#e8d6dc",
+  "selection": "#522c3d",
+  "palette": [
+   "#26131b",
+   "#db6c63",
+   "#7dc797",
+   "#f9c875",
+   "#9ac3f8",
+   "#ddb7ed",
+   "#6fcad4",
+   "#c7b6bc",
+   "#a6838f",
+   "#e78f86",
+   "#9ce0b2",
+   "#ffe4b8",
+   "#c2dcff",
+   "#f2d5ff",
+   "#8de4ed",
+   "#e8d6dc"
+  ]
+ },
+ "Lumina Oxblood Light": {
+  "background": "#fef2f4",
+  "foreground": "#42222f",
+  "selection": "#e6b8cb",
+  "palette": [
+   "#42222f",
+   "#9b2827",
+   "#237742",
+   "#a1600a",
+   "#3166a6",
+   "#82469d",
+   "#087380",
+   "#8a6472",
+   "#7d5d68",
+   "#732926",
+   "#0f6131",
+   "#874e00",
+   "#1c5290",
+   "#683a7d",
+   "#005d68",
+   "#ab8392"
+  ]
+ },
+ "Lumina Parchment Dark": {
+  "background": "#2a2116",
+  "foreground": "#efe5d0",
+  "selection": "#54452a",
+  "palette": [
+   "#302619",
+   "#d47169",
+   "#92d3b9",
+   "#e0ba6a",
+   "#97bdf4",
+   "#d4a3dc",
+   "#85cbd3",
+   "#cec4b0",
+   "#9f9180",
+   "#e1938b",
+   "#aaeed2",
+   "#fad484",
+   "#bbd7ff",
+   "#ecbef3",
+   "#9ee5ee",
+   "#efe5d0"
+  ]
+ },
+ "Lumina Parchment Light": {
+  "background": "#f9efda",
+  "foreground": "#352516",
+  "selection": "#d4be95",
+  "palette": [
+   "#352516",
+   "#912918",
+   "#2d7341",
+   "#654935",
+   "#2e5fb0",
+   "#87418e",
+   "#006e81",
+   "#7b6858",
+   "#706251",
+   "#6b281c",
+   "#195e2f",
+   "#5f2f00",
+   "#284d8a",
+   "#6b3770",
+   "#005868",
+   "#9b8776"
+  ]
+ },
+ "Lumina Polaire Dark": {
+  "background": "#0f1a21",
+  "foreground": "#d7e1e8",
+  "selection": "#2c4551",
+  "palette": [
+   "#121f27",
+   "#cd776f",
+   "#a9d6b1",
+   "#e2c682",
+   "#aeccf2",
+   "#e6b8e1",
+   "#8cd9f4",
+   "#b7c1c7",
+   "#8395a2",
+   "#dc978f",
+   "#c2f1ca",
+   "#fde099",
+   "#d1e5ff",
+   "#ffd3fa",
+   "#c2efff",
+   "#d7e1e8"
+  ]
+ },
+ "Lumina Polaire Light": {
+  "background": "#f0f9fa",
+  "foreground": "#17323f",
+  "selection": "#b8d1de",
+  "palette": [
+   "#17323f",
+   "#882322",
+   "#327645",
+   "#965a1c",
+   "#3e5372",
+   "#884c84",
+   "#06677c",
+   "#587483",
+   "#556a74",
+   "#63221f",
+   "#1f6133",
+   "#7f4700",
+   "#173e76",
+   "#723a6e",
+   "#005264",
+   "#7694a4"
+  ]
+ },
+ "Lumina Quartz Dark": {
+  "background": "#161719",
+  "foreground": "#ccd0d3",
+  "selection": "#44474a",
+  "palette": [
+   "#1a1c1e",
+   "#c57c74",
+   "#9dd7b7",
+   "#dfcfb0",
+   "#b6ceed",
+   "#e4bddf",
+   "#a8d5db",
+   "#acb0b3",
+   "#868b90",
+   "#d59a93",
+   "#c2edd5",
+   "#ffe5b1",
+   "#d6e8ff",
+   "#ffd7fa",
+   "#c1eff6",
+   "#ccd0d3"
+  ]
+ },
+ "Lumina Quartz Light": {
+  "background": "#f5f7fa",
+  "foreground": "#30353b",
+  "selection": "#bbbec1",
+  "palette": [
+   "#30353b",
+   "#7d2b28",
+   "#217550",
+   "#9a642c",
+   "#446894",
+   "#82527e",
+   "#007092",
+   "#6b7177",
+   "#656b72",
+   "#5a2522",
+   "#215e41",
+   "#82511c",
+   "#31547e",
+   "#6c3f69",
+   "#115a74",
+   "#8a9097"
+  ]
+ },
+ "Lumina Rayleigh Dark": {
+  "background": "#091d30",
+  "foreground": "#d4dfeb",
+  "selection": "#204360",
+  "palette": [
+   "#0b2237",
+   "#d96d65",
+   "#96d2a2",
+   "#f1cc79",
+   "#6fc3ff",
+   "#eea3c9",
+   "#afdee6",
+   "#b4bfca",
+   "#849bb4",
+   "#e59088",
+   "#aeedbb",
+   "#ffe5ad",
+   "#aadaff",
+   "#ffc3e0",
+   "#b6f4ff",
+   "#d4dfeb"
+  ]
+ },
+ "Lumina Rayleigh Light": {
+  "background": "#edf8ff",
+  "foreground": "#1d2f47",
+  "selection": "#b5d0e9",
+  "palette": [
+   "#1d2f47",
+   "#94171b",
+   "#1e773b",
+   "#a35f00",
+   "#0160a7",
+   "#8d4487",
+   "#056271",
+   "#5d718d",
+   "#576c81",
+   "#6c1f1d",
+   "#01622a",
+   "#874e00",
+   "#004c87",
+   "#763171",
+   "#004d59",
+   "#7b90ad"
+  ]
+ },
+ "Lumina Vitrail Dark": {
+  "background": "#070912",
+  "foreground": "#f1eee6",
+  "selection": "#1f2946",
+  "palette": [
+   "#0a0d17",
+   "#ff763b",
+   "#76d983",
+   "#fbca3f",
+   "#7299ff",
+   "#d19cdf",
+   "#4de0f7",
+   "#d0cdc5",
+   "#959fac",
+   "#ffa37f",
+   "#93f39f",
+   "#ffe6a7",
+   "#97b6ff",
+   "#efb2ff",
+   "#abf2ff",
+   "#f1eee6"
+  ]
+ },
+ "Lumina Vitrail Light": {
+  "background": "#fcfaf4",
+  "foreground": "#0f141d",
+  "selection": "#bac7e8",
+  "palette": [
+   "#0f141d",
+   "#752200",
+   "#00490f",
+   "#7c4700",
+   "#1729b2",
+   "#62127e",
+   "#005b72",
+   "#6c727e",
+   "#5f5e54",
+   "#581700",
+   "#003408",
+   "#623700",
+   "#12247b",
+   "#480d5e",
+   "#004659",
+   "#8b929e"
+  ]
+ },
  "Lunar Dust": {
   "background": "#f3f1ed",
   "foreground": "#20242b",
@@ -9360,6 +10487,52 @@
    "#cac9dd"
   ]
  },
+ "Merino Dark": {
+  "background": "#0d1117",
+  "foreground": "#e6edf3",
+  "selection": "#e6edf3",
+  "palette": [
+   "#484f58",
+   "#ff7b72",
+   "#3fb950",
+   "#d29922",
+   "#58a6ff",
+   "#bc8cff",
+   "#39c5cf",
+   "#b1bac4",
+   "#6e7681",
+   "#ffa198",
+   "#56d364",
+   "#e3b341",
+   "#79c0ff",
+   "#d2a8ff",
+   "#56d4dd",
+   "#ffffff"
+  ]
+ },
+ "Merino Light": {
+  "background": "#ffffff",
+  "foreground": "#1f2328",
+  "selection": "#1f2328",
+  "palette": [
+   "#24292f",
+   "#cf222e",
+   "#116329",
+   "#9d5c00",
+   "#0969da",
+   "#8250df",
+   "#1b7c83",
+   "#6e7781",
+   "#57606a",
+   "#a40e26",
+   "#1a7f37",
+   "#c47a00",
+   "#218bff",
+   "#a475f9",
+   "#3192aa",
+   "#8c959f"
+  ]
+ },
  "Mesa Blue": {
   "background": "#164c72",
   "foreground": "#fff0d7",
@@ -9542,6 +10715,29 @@
    "#cb9eed",
    "#89dae4",
    "#fff9ee"
+  ]
+ },
+ "Midnight Tundra": {
+  "background": "#0e141b",
+  "foreground": "#c9d4de",
+  "selection": "#24384a",
+  "palette": [
+   "#17202a",
+   "#d9707c",
+   "#7fb88a",
+   "#d8b174",
+   "#6da3cf",
+   "#a58cc7",
+   "#6fb5b8",
+   "#aebccb",
+   "#4f6272",
+   "#e88a95",
+   "#99cfa3",
+   "#e8c88f",
+   "#8abde4",
+   "#bda6dd",
+   "#8cced0",
+   "#e6eef5"
   ]
  },
  "Mindcrime": {
@@ -10280,6 +11476,29 @@
    "#ffffff"
   ]
  },
+ "Moss & Ember": {
+  "background": "#18231f",
+  "foreground": "#e9ddc6",
+  "selection": "#36483a",
+  "palette": [
+   "#26342c",
+   "#c5755e",
+   "#829d69",
+   "#c6a667",
+   "#799ca0",
+   "#ad8a9b",
+   "#72a69b",
+   "#d8ceb9",
+   "#586a59",
+   "#e69a75",
+   "#a9bd79",
+   "#e4c481",
+   "#9ebcc0",
+   "#c8a4b6",
+   "#92cec0",
+   "#fff0d6"
+  ]
+ },
  "Motel Vacancy": {
   "background": "#10070d",
   "foreground": "#f8edf4",
@@ -10487,6 +11706,29 @@
    "#ffffff"
   ]
  },
+ "Neon Arcade": {
+  "background": "#0d0d15",
+  "foreground": "#d8dcf0",
+  "selection": "#2c2c4a",
+  "palette": [
+   "#1a1a28",
+   "#ff5370",
+   "#3ddc97",
+   "#ffd166",
+   "#4f9cff",
+   "#c774ff",
+   "#2fd6e0",
+   "#b8bcd8",
+   "#5c5e78",
+   "#ff7a92",
+   "#6ceeb4",
+   "#ffe08a",
+   "#7cb6ff",
+   "#da9bff",
+   "#63e6ee",
+   "#f0f2ff"
+  ]
+ },
  "Neon Purple": {
   "background": "#291b47",
   "foreground": "#e5e5e5",
@@ -10508,6 +11750,52 @@
    "#ff00f8",
    "#a6b6ff",
    "#ffffff"
+  ]
+ },
+ "Neon Raincheck": {
+  "background": "#101522",
+  "foreground": "#dce6f5",
+  "selection": "#293452",
+  "palette": [
+   "#1c2435",
+   "#e36b8d",
+   "#70c6ad",
+   "#e2c179",
+   "#789de8",
+   "#b58deb",
+   "#51b9cd",
+   "#c8d4e6",
+   "#4c5871",
+   "#ff86a5",
+   "#91e9c9",
+   "#f6d894",
+   "#9cb8ff",
+   "#d2a9ff",
+   "#77e7f3",
+   "#f5f8ff"
+  ]
+ },
+ "Neon Raincheck: After Hours": {
+  "background": "#0b1019",
+  "foreground": "#b8c9d9",
+  "selection": "#202c42",
+  "palette": [
+   "#18202d",
+   "#b95c7b",
+   "#609d8c",
+   "#b8a46b",
+   "#6586c0",
+   "#9679c5",
+   "#4c9faf",
+   "#a4b5c5",
+   "#3d4c63",
+   "#d77c99",
+   "#7abba5",
+   "#d5c183",
+   "#86a6dc",
+   "#b69adb",
+   "#6bc4d1",
+   "#dceaf2"
   ]
  },
  "Neopolitan": {
@@ -10533,6 +11821,75 @@
    "#f8f8f8"
   ]
  },
+ "Nephrite Forest": {
+  "background": "#0d1c14",
+  "foreground": "#e0ebe5",
+  "selection": "#324139",
+  "palette": [
+   "#25342c",
+   "#ffa09c",
+   "#4dbf74",
+   "#d9bb5c",
+   "#89c3fe",
+   "#d0aafc",
+   "#43d5dc",
+   "#b4c1ba",
+   "#76847c",
+   "#ffa09c",
+   "#5ed7b5",
+   "#d9bb5c",
+   "#89c3fe",
+   "#f99dc6",
+   "#43d5dc",
+   "#e0ebe5"
+  ]
+ },
+ "Nephrite Jade": {
+  "background": "#132e20",
+  "foreground": "#e7f2eb",
+  "selection": "#3c5346",
+  "palette": [
+   "#2e4639",
+   "#ffaaa7",
+   "#4dbf74",
+   "#e0c262",
+   "#96c9fe",
+   "#d5b2ff",
+   "#4cdbe3",
+   "#bdccc3",
+   "#7f9187",
+   "#ffaaa7",
+   "#65ddbb",
+   "#e0c262",
+   "#96c9fe",
+   "#fea4cc",
+   "#4cdbe3",
+   "#e7f2eb"
+  ]
+ },
+ "Nephrite Mint": {
+  "background": "#edfbf3",
+  "foreground": "#192e23",
+  "selection": "#bdd5c7",
+  "palette": [
+   "#cbe1d4",
+   "#ad4b4b",
+   "#048149",
+   "#866c02",
+   "#2672b7",
+   "#8058ab",
+   "#017b80",
+   "#3f5247",
+   "#607268",
+   "#ad4b4b",
+   "#037e65",
+   "#866c02",
+   "#2672b7",
+   "#a54a77",
+   "#017b80",
+   "#192e23"
+  ]
+ },
  "Neutron": {
   "background": "#1c1e22",
   "foreground": "#e6e8ef",
@@ -10554,6 +11911,29 @@
    "#a4799d",
    "#3f94a8",
    "#ebedf2"
+  ]
+ },
+ "Newsprint Fog": {
+  "background": "#f2f2f0",
+  "foreground": "#333331",
+  "selection": "#ddddd6",
+  "palette": [
+   "#333331",
+   "#b3402e",
+   "#5d7f52",
+   "#987921",
+   "#4f6d94",
+   "#85607f",
+   "#4d7f7c",
+   "#d5d5d0",
+   "#78786f",
+   "#cc4f3b",
+   "#6f9562",
+   "#af8e2c",
+   "#6182ab",
+   "#9b7494",
+   "#5e9692",
+   "#fdfdfb"
   ]
  },
  "Night Lion V1": {
@@ -11614,6 +12994,52 @@
    "#ffffff"
   ]
  },
+ "OpenCode Dark": {
+  "background": "#0a0a0a",
+  "foreground": "#eeeeee",
+  "selection": "#3d1d06",
+  "palette": [
+   "#1e1e1e",
+   "#e06c75",
+   "#7fd88f",
+   "#f5a742",
+   "#5c9cf5",
+   "#9d7cd8",
+   "#56b6c2",
+   "#eeeeee",
+   "#808080",
+   "#fd7e87",
+   "#96f7a7",
+   "#fab283",
+   "#82b4fb",
+   "#b38ff4",
+   "#68d0dd",
+   "#ffffff"
+  ]
+ },
+ "OpenCode Light": {
+  "background": "#ffffff",
+  "foreground": "#1a1a1a",
+  "selection": "#d4e5fd",
+  "palette": [
+   "#1a1a1a",
+   "#c20f26",
+   "#1f8c44",
+   "#c7811e",
+   "#226bcc",
+   "#6b47a7",
+   "#077786",
+   "#bebebe",
+   "#8a8a8a",
+   "#d1383d",
+   "#3d9a57",
+   "#d68c27",
+   "#3b7dd8",
+   "#7b5bb6",
+   "#318795",
+   "#ffffff"
+  ]
+ },
  "Operator Mono Dark": {
   "background": "#191919",
   "foreground": "#c3cac2",
@@ -11842,6 +13268,52 @@
    "#ff37ff",
    "#00ede1",
    "#ffffff"
+  ]
+ },
+ "Paper Crane": {
+  "background": "#f5f1e8",
+  "foreground": "#353b3a",
+  "selection": "#b8cdb6",
+  "palette": [
+   "#424845",
+   "#a74e45",
+   "#53765e",
+   "#8a6c2b",
+   "#4c688f",
+   "#805b83",
+   "#3e7b7a",
+   "#626c66",
+   "#777d76",
+   "#bf6354",
+   "#668a6d",
+   "#a3833d",
+   "#607eaa",
+   "#966f9b",
+   "#529392",
+   "#454f49"
+  ]
+ },
+ "Paper Crane: Midnight Ink": {
+  "background": "#20272a",
+  "foreground": "#e6e2d6",
+  "selection": "#3c4b49",
+  "palette": [
+   "#303a3c",
+   "#b9685c",
+   "#7d9e85",
+   "#c1a06b",
+   "#819cbd",
+   "#aa88a7",
+   "#79a9a5",
+   "#d4d3c9",
+   "#607073",
+   "#dc8977",
+   "#a2c2a4",
+   "#dfc08b",
+   "#a5bbdb",
+   "#c7a9c4",
+   "#a1d0c8",
+   "#fff8e8"
   ]
  },
  "Paper Tiger": {
@@ -12210,6 +13682,29 @@
    "#dab6cf",
    "#94dad5",
    "#fff9ed"
+  ]
+ },
+ "Petrol Lagoon": {
+  "background": "#0c1618",
+  "foreground": "#c2d8d8",
+  "selection": "#17393d",
+  "palette": [
+   "#152325",
+   "#e0736e",
+   "#6cc48e",
+   "#d1b366",
+   "#5b9fc4",
+   "#9d8ccc",
+   "#3fc4b7",
+   "#a0b8b8",
+   "#4d6467",
+   "#ec8f88",
+   "#8adaa8",
+   "#e2c985",
+   "#7db8d8",
+   "#b5a7dd",
+   "#66d9cd",
+   "#dfeeee"
   ]
  },
  "Phala Green Dark": {
@@ -13017,6 +14512,236 @@
    "#cbfff2"
   ]
  },
+ "Rainbows and Unicorns": {
+  "background": "#0e0e13",
+  "foreground": "#e6e3d8",
+  "selection": "#963d97",
+  "palette": [
+   "#23232d",
+   "#e0453f",
+   "#62bb47",
+   "#fcb827",
+   "#1d9be3",
+   "#bb62c0",
+   "#35c9be",
+   "#c9c6bc",
+   "#6f6e7d",
+   "#f5821f",
+   "#8ad46b",
+   "#ffd35c",
+   "#5db9f0",
+   "#d68adb",
+   "#6fddd3",
+   "#fffdf5"
+  ]
+ },
+ "Rainbows and Unicorns Arcade": {
+  "background": "#000000",
+  "foreground": "#ededed",
+  "selection": "#39ff14",
+  "palette": [
+   "#1a1a1a",
+   "#ff2a4d",
+   "#39ff14",
+   "#fff01f",
+   "#1f8bff",
+   "#ff2cf0",
+   "#00f0ff",
+   "#c8c8c8",
+   "#6e6e6e",
+   "#ff8a1f",
+   "#8cff75",
+   "#fff777",
+   "#6fb4ff",
+   "#ff7df5",
+   "#7af7ff",
+   "#ffffff"
+  ]
+ },
+ "Rainbows and Unicorns Den": {
+  "background": "#1e150d",
+  "foreground": "#ebd9b8",
+  "selection": "#e0a030",
+  "palette": [
+   "#2e2115",
+   "#d9583b",
+   "#9db85c",
+   "#e0a030",
+   "#6f9fb8",
+   "#b87a9a",
+   "#7fb0a0",
+   "#cdbb98",
+   "#7d6a50",
+   "#d98036",
+   "#bbd47e",
+   "#f0be5c",
+   "#95bdd2",
+   "#d29cb8",
+   "#a2cdbf",
+   "#fff3da"
+  ]
+ },
+ "Rainbows and Unicorns EGA 85": {
+  "background": "#050507",
+  "foreground": "#aaaaaa",
+  "selection": "#aaaaaa",
+  "palette": [
+   "#1a1a1f",
+   "#cc3b3b",
+   "#2fb84a",
+   "#c2782e",
+   "#4a6cf0",
+   "#c24bc2",
+   "#2bb8b8",
+   "#aaaaaa",
+   "#6a6a72",
+   "#ff5555",
+   "#55ff55",
+   "#ffff55",
+   "#7b7bff",
+   "#ff55ff",
+   "#55ffff",
+   "#ffffff"
+  ]
+ },
+ "Rainbows and Unicorns Mane": {
+  "background": "#14131a",
+  "foreground": "#e9e7f2",
+  "selection": "#9230aa",
+  "palette": [
+   "#24222e",
+   "#eb413a",
+   "#68c44a",
+   "#fede3c",
+   "#3092e2",
+   "#b866d6",
+   "#45c8c0",
+   "#c8cae4",
+   "#6e6a82",
+   "#fa821e",
+   "#8fdb74",
+   "#ffe978",
+   "#62b0f0",
+   "#f0a0be",
+   "#7fe0d8",
+   "#ffffff"
+  ]
+ },
+ "Rainbows and Unicorns Miami": {
+  "background": "#1b1433",
+  "foreground": "#f9ecf5",
+  "selection": "#ff6fd8",
+  "palette": [
+   "#2a2148",
+   "#ff5c8a",
+   "#7cf0a8",
+   "#ffe27a",
+   "#6fb7ff",
+   "#ff6fd8",
+   "#3fe0d0",
+   "#d9cbe8",
+   "#7a6c9c",
+   "#ff9e64",
+   "#a8f7c6",
+   "#ffefae",
+   "#a3d2ff",
+   "#ffa3e8",
+   "#8af0e4",
+   "#ffffff"
+  ]
+ },
+ "Rainbows and Unicorns Paper White": {
+  "background": "#efede6",
+  "foreground": "#1b1b1f",
+  "selection": "#1b1b1f",
+  "palette": [
+   "#1b1b1f",
+   "#c2272d",
+   "#2f7d1f",
+   "#8a6100",
+   "#0b6fa6",
+   "#8a2f8c",
+   "#0b7f78",
+   "#5e5d58",
+   "#8b8a84",
+   "#b04e00",
+   "#33851f",
+   "#946a00",
+   "#1279b5",
+   "#a8429f",
+   "#0b807a",
+   "#ffffff"
+  ]
+ },
+ "Rainbows and Unicorns Sorbet": {
+  "background": "#241b2f",
+  "foreground": "#f3e8f5",
+  "selection": "#d7b3ff",
+  "palette": [
+   "#3a2d48",
+   "#ff9eb5",
+   "#a8e6c3",
+   "#ffe8a3",
+   "#a7c7ff",
+   "#d7b3ff",
+   "#9fe8e6",
+   "#e4d6ec",
+   "#8a789e",
+   "#ffbe98",
+   "#c6f3d9",
+   "#fff2c7",
+   "#c7dbff",
+   "#e8d1ff",
+   "#c5f4f2",
+   "#ffffff"
+  ]
+ },
+ "Rainbows and Unicorns VHS": {
+  "background": "#101b45",
+  "foreground": "#f2ebdd",
+  "selection": "#f2ebdd",
+  "palette": [
+   "#0a1230",
+   "#ff6b6b",
+   "#8fe3a0",
+   "#f7d774",
+   "#7fb2ff",
+   "#d59cff",
+   "#7fe3e0",
+   "#d6d0c2",
+   "#6f7ba8",
+   "#ffa862",
+   "#b5f0c1",
+   "#fbe6a3",
+   "#abcdff",
+   "#e5c2ff",
+   "#aef0ee",
+   "#ffffff"
+  ]
+ },
+ "Rainbows and Unicorns Workbench": {
+  "background": "#00408f",
+  "foreground": "#ffffff",
+  "selection": "#ffffff",
+  "palette": [
+   "#000022",
+   "#ffa79b",
+   "#a6ee8e",
+   "#ffd978",
+   "#9ad2ff",
+   "#f0b0f2",
+   "#8cece2",
+   "#dce6f2",
+   "#7fa3cf",
+   "#ffb066",
+   "#c8f7b6",
+   "#ffe9a6",
+   "#c2e4ff",
+   "#f7cff8",
+   "#bcf5ee",
+   "#ffffff"
+  ]
+ },
  "Rapture": {
   "background": "#111e2a",
   "foreground": "#c0c9e5",
@@ -13682,6 +15407,29 @@
    "#65388e",
    "#004b57",
    "#414f4e"
+  ]
+ },
+ "Saffron Nightfall": {
+  "background": "#131320",
+  "foreground": "#d9d4c8",
+  "selection": "#33324e",
+  "palette": [
+   "#1e1e30",
+   "#e0705f",
+   "#9cb56b",
+   "#ffc247",
+   "#7d8fd0",
+   "#bb87c0",
+   "#76b7ad",
+   "#b7b2a5",
+   "#625f72",
+   "#ee8b7a",
+   "#b6cc87",
+   "#ffd36e",
+   "#98a9e0",
+   "#d0a3d3",
+   "#93cfc5",
+   "#f1ecdf"
   ]
  },
  "Saguaro": {
@@ -15225,6 +16973,52 @@
    "#e2e2e3"
   ]
  },
+ "Sonoran Afterglow": {
+  "background": "#201a2b",
+  "foreground": "#ede1d9",
+  "selection": "#49364c",
+  "palette": [
+   "#30283a",
+   "#d66d73",
+   "#83ad89",
+   "#d9ae69",
+   "#819cd3",
+   "#b78ec5",
+   "#67b8b0",
+   "#d8ccc7",
+   "#67586d",
+   "#f47c65",
+   "#a5d0a3",
+   "#f2cb82",
+   "#a5baf1",
+   "#d7ace0",
+   "#86e0d3",
+   "#fff1e3"
+  ]
+ },
+ "Sonoran Blue Hour": {
+  "background": "#171d35",
+  "foreground": "#e9dcd8",
+  "selection": "#353a61",
+  "palette": [
+   "#252b48",
+   "#cb777d",
+   "#83adab",
+   "#d4ae85",
+   "#799bd6",
+   "#a894cb",
+   "#72bfc6",
+   "#d5cfd6",
+   "#555c82",
+   "#ef9b91",
+   "#a6d2c7",
+   "#f2cc9e",
+   "#a9bcf3",
+   "#d2b7ed",
+   "#9be4e5",
+   "#fff1e8"
+  ]
+ },
  "Sonoran Dusk": {
   "background": "#1a0f24",
   "foreground": "#e8e1d9",
@@ -15639,6 +17433,29 @@
    "#464c4b"
   ]
  },
+ "Static Noir": {
+  "background": "#0a0a0a",
+  "foreground": "#ededed",
+  "selection": "#333333",
+  "palette": [
+   "#1a1a1a",
+   "#ff4d42",
+   "#9fd08a",
+   "#e6c15c",
+   "#7fb2e8",
+   "#d093d0",
+   "#74cfd1",
+   "#c9c9c9",
+   "#666666",
+   "#ff6e64",
+   "#b7e2a3",
+   "#f2d47c",
+   "#9dc7f2",
+   "#e0aede",
+   "#93e1e2",
+   "#ffffff"
+  ]
+ },
  "Sublette": {
   "background": "#202535",
   "foreground": "#ccced0",
@@ -15706,6 +17523,29 @@
    "#c6a5fd",
    "#ffffff",
    "#b577fd"
+  ]
+ },
+ "Sumi Ink": {
+  "background": "#1e1b18",
+  "foreground": "#e6dcc6",
+  "selection": "#a3362a",
+  "palette": [
+   "#3a342e",
+   "#c0503f",
+   "#7f9a6a",
+   "#c9a45c",
+   "#6f86a8",
+   "#a66b86",
+   "#6fa39a",
+   "#d8ccb4",
+   "#7a7166",
+   "#d8705e",
+   "#9cb585",
+   "#dcbd7a",
+   "#8ea2c0",
+   "#c08aa2",
+   "#8fbdb3",
+   "#efe5d1"
   ]
  },
  "Sumi Linen": {
@@ -16237,6 +18077,52 @@
    "#d8ffe6"
   ]
  },
+ "Termius Dark": {
+  "background": "#141729",
+  "foreground": "#21b568",
+  "selection": "#1b6649",
+  "palette": [
+   "#343851",
+   "#f24e50",
+   "#008463",
+   "#eca855",
+   "#08639f",
+   "#c13282",
+   "#2091f6",
+   "#e2e3e8",
+   "#8d91a5",
+   "#ff7375",
+   "#3ed7be",
+   "#fdc47d",
+   "#6ba0c3",
+   "#ff7dc5",
+   "#44a7ff",
+   "#ffffff"
+  ]
+ },
+ "Termius Light": {
+  "background": "#d5dde0",
+  "foreground": "#32364a",
+  "selection": "#838995",
+  "palette": [
+   "#141729",
+   "#f24e50",
+   "#198c51",
+   "#ab6918",
+   "#004878",
+   "#8f3c91",
+   "#2091f6",
+   "#eeeeee",
+   "#3e4257",
+   "#ff7375",
+   "#21b568",
+   "#fdc47d",
+   "#1d6da2",
+   "#ff7dc5",
+   "#44a7ff",
+   "#ffffff"
+  ]
+ },
  "Thayer Bright": {
   "background": "#1b1d1e",
   "foreground": "#f8f8f8",
@@ -16350,6 +18236,29 @@
    "#bba4b9",
    "#91c4ba",
    "#fff8eb"
+  ]
+ },
+ "This One Goes to 11": {
+  "background": "#10100f",
+  "foreground": "#f0e6ce",
+  "selection": "#55431f",
+  "palette": [
+   "#292722",
+   "#d96a58",
+   "#89b67c",
+   "#d6aa4a",
+   "#82a8c8",
+   "#b49ac7",
+   "#78b8b0",
+   "#d9cfb9",
+   "#827b6d",
+   "#ff9580",
+   "#b8e3a5",
+   "#ffd36b",
+   "#b4d7f2",
+   "#dfc0ef",
+   "#a6e7de",
+   "#fff5df"
   ]
  },
  "Tinacious Design Dark": {
@@ -17158,26 +19067,49 @@
   ]
  },
  "Vercel": {
-  "background": "#101010",
-  "foreground": "#fafafa",
-  "selection": "#005be7",
+  "background": "#000000",
+  "foreground": "#ededed",
+  "selection": "#2e2e2e",
   "palette": [
-   "#000000",
-   "#fc0036",
-   "#29a948",
-   "#ffae00",
-   "#006aff",
-   "#f32882",
-   "#00ac96",
-   "#feffff",
-   "#a8a8a8",
-   "#ff8080",
-   "#4be15d",
-   "#ffae00",
-   "#49aeff",
-   "#f97ea8",
-   "#00e4c4",
-   "#fefefe"
+   "#1a1a1a",
+   "#e5484d",
+   "#63c174",
+   "#f1a10d",
+   "#52a9ff",
+   "#bf7af0",
+   "#0ac5b3",
+   "#a0a0a0",
+   "#8f8f8f",
+   "#fe7573",
+   "#83e293",
+   "#ffc983",
+   "#97c9fe",
+   "#d7a4ff",
+   "#4be6d3",
+   "#ffffff"
+  ]
+ },
+ "Vercel Light": {
+  "background": "#fbfbfa",
+  "foreground": "#24292f",
+  "selection": "#dce3ec",
+  "palette": [
+   "#24292f",
+   "#cf2f36",
+   "#18703a",
+   "#8a5300",
+   "#1a5fb4",
+   "#7e3ab8",
+   "#0b7268",
+   "#4f5359",
+   "#656a70",
+   "#a8242b",
+   "#0f5a2c",
+   "#6b3f00",
+   "#124a8c",
+   "#622a92",
+   "#085a52",
+   "#171717"
   ]
  },
  "Verdigris": {
@@ -17410,6 +19342,29 @@
    "#d8c8bb"
   ]
  },
+ "Wasteland Terminal": {
+  "background": "#050b05",
+  "foreground": "#18ff62",
+  "selection": "#1a4d27",
+  "palette": [
+   "#050b05",
+   "#26b34f",
+   "#18ff62",
+   "#a1d64b",
+   "#3e9b67",
+   "#64b879",
+   "#60e899",
+   "#b5ffc5",
+   "#2c6b3f",
+   "#3fd068",
+   "#5cff8f",
+   "#c4ee70",
+   "#56bd84",
+   "#84d69a",
+   "#8cf5b8",
+   "#e0ffe6"
+  ]
+ },
  "Wez": {
   "background": "#000000",
   "foreground": "#b3b3b3",
@@ -17477,6 +19432,52 @@
    "#7b6095",
    "#376f75",
    "#1f2c3c"
+  ]
+ },
+ "Wild Charm Dark": {
+  "background": "#000000",
+  "foreground": "#ffffff",
+  "selection": "#00afff",
+  "palette": [
+   "#000000",
+   "#d7005f",
+   "#00af5f",
+   "#d78700",
+   "#0087d7",
+   "#d787d7",
+   "#00afaf",
+   "#d0d0d0",
+   "#767676",
+   "#ff5f87",
+   "#00d75f",
+   "#ffaf00",
+   "#00afff",
+   "#ff87ff",
+   "#00d7d7",
+   "#ffffff"
+  ]
+ },
+ "Wild Charm Light": {
+  "background": "#ffffff",
+  "foreground": "#000000",
+  "selection": "#00afff",
+  "palette": [
+   "#000000",
+   "#af0000",
+   "#008700",
+   "#af5f00",
+   "#005faf",
+   "#870087",
+   "#008f9f",
+   "#8a8a8a",
+   "#808080",
+   "#d70000",
+   "#5faf5f",
+   "#d78700",
+   "#0087d7",
+   "#af00af",
+   "#00afaf",
+   "#ffffff"
   ]
  },
  "Wild Cherry": {
@@ -18080,92 +20081,230 @@
  "Zacess Cream": {
   "background": "#fdf6e3",
   "foreground": "#000000",
-  "selection": "#f9e79a",
+  "selection": "#7401ca",
   "palette": [
    "#000000",
-   "#5b0002",
-   "#003107",
-   "#3b2500",
-   "#00275c",
-   "#4f004d",
-   "#002f2f",
+   "#c1000a",
+   "#016f1b",
+   "#815601",
+   "#015ac2",
+   "#a901a6",
+   "#016969",
    "#434343",
    "#484848",
-   "#8b0006",
-   "#004f10",
-   "#5c3c00",
-   "#003f8e",
-   "#7b0077",
-   "#004b4b",
+   "#df0010",
+   "#008120",
+   "#966501",
+   "#0069e3",
+   "#c500bf",
+   "#027b7b",
    "#000000"
   ]
  },
  "Zacess Dark": {
   "background": "#121212",
   "foreground": "#f5f5f5",
-  "selection": "#1a2436",
+  "selection": "#4fbdff",
   "palette": [
    "#a3a3a3",
    "#ffa79b",
-   "#8dcd8e",
-   "#deb967",
+   "#1bdb41",
+   "#f0b40b",
    "#90c1ff",
-   "#eba8e4",
-   "#52d0cf",
+   "#f7a0f1",
+   "#37d2cf",
    "#e6e6e6",
    "#c8c8c8",
    "#ffd5ce",
-   "#aceead",
+   "#34ff57",
    "#ffda8a",
    "#c9e0ff",
    "#ffd0fa",
-   "#76f1f0",
+   "#23f6f8",
    "#ffffff"
+  ]
+ },
+ "Zacess Deep Contrast Dark": {
+  "background": "#000000",
+  "foreground": "#ffffff",
+  "selection": "#ff70ff",
+  "palette": [
+   "#000000",
+   "#ff5f5f",
+   "#00cd00",
+   "#cdcd00",
+   "#8888ff",
+   "#ff2aff",
+   "#00cdcd",
+   "#e5e5e5",
+   "#b8b8b8",
+   "#ff9e9e",
+   "#00ff00",
+   "#ffff00",
+   "#b0b0ff",
+   "#ff8fff",
+   "#00ffff",
+   "#ffffff"
+  ]
+ },
+ "Zacess Deep Contrast Light": {
+  "background": "#ffffff",
+  "foreground": "#000000",
+  "selection": "#990098",
+  "palette": [
+   "#000000",
+   "#ca0000",
+   "#00892e",
+   "#ad6500",
+   "#0040ff",
+   "#cd01cd",
+   "#016e78",
+   "#595959",
+   "#404040",
+   "#d14100",
+   "#00884f",
+   "#907300",
+   "#0d00ff",
+   "#db009a",
+   "#0178c1",
+   "#000000"
+  ]
+ },
+ "Zacess High Contrast Dark": {
+  "background": "#000000",
+  "foreground": "#ffffff",
+  "selection": "#bf96ff",
+  "palette": [
+   "#b3b3b3",
+   "#ff9e94",
+   "#26f444",
+   "#f5c400",
+   "#8fd0ff",
+   "#f2a6ff",
+   "#00f4e0",
+   "#e0e0e0",
+   "#cccccc",
+   "#ffc4bd",
+   "#95ff98",
+   "#ffe08a",
+   "#c8e6ff",
+   "#ffcdf7",
+   "#56fff3",
+   "#ffffff"
+  ]
+ },
+ "Zacess High Contrast Light": {
+  "background": "#ffffff",
+  "foreground": "#000000",
+  "selection": "#015f5e",
+  "palette": [
+   "#000000",
+   "#ca0000",
+   "#017424",
+   "#875b00",
+   "#005bdc",
+   "#b400ac",
+   "#006f6e",
+   "#3d3d3d",
+   "#333333",
+   "#e90100",
+   "#018726",
+   "#9c6a01",
+   "#016eee",
+   "#cf00c6",
+   "#028181",
+   "#000000"
   ]
  },
  "Zacess Light": {
   "background": "#ffffff",
   "foreground": "#111111",
-  "selection": "#fff1a8",
+  "selection": "#0150b2",
   "palette": [
    "#111111",
-   "#640003",
-   "#003708",
-   "#412900",
-   "#002c66",
-   "#580055",
-   "#003434",
+   "#ca010e",
+   "#01751c",
+   "#885a00",
+   "#005fcc",
+   "#b301ae",
+   "#026f6f",
    "#484848",
    "#4d4d4d",
-   "#950007",
-   "#005512",
-   "#634100",
-   "#004498",
-   "#84007f",
-   "#005151",
+   "#e90112",
+   "#008722",
+   "#9d6902",
+   "#006eed",
+   "#cf01c7",
+   "#028181",
    "#111111"
+  ]
+ },
+ "Zacess Warm Dark": {
+  "background": "#211b17",
+  "foreground": "#e5d5b6",
+  "selection": "#7abad3",
+  "palette": [
+   "#ada398",
+   "#fc9a8d",
+   "#a2be6f",
+   "#e4b35b",
+   "#88b9e3",
+   "#dfa1ca",
+   "#73c2b8",
+   "#cbc1b1",
+   "#b9b1a9",
+   "#fee4e0",
+   "#d9f2b0",
+   "#ffe9b6",
+   "#d7ecff",
+   "#ffe1f4",
+   "#b1f7ed",
+   "#fbf1dc"
+  ]
+ },
+ "Zacess Warm Light": {
+  "background": "#f4ead5",
+  "foreground": "#342410",
+  "selection": "#215779",
+  "palette": [
+   "#342410",
+   "#8c1a16",
+   "#275200",
+   "#6a4603",
+   "#014b79",
+   "#742c60",
+   "#05514d",
+   "#574e44",
+   "#60574c",
+   "#a4332b",
+   "#386616",
+   "#845701",
+   "#115f93",
+   "#8a4074",
+   "#066662",
+   "#342410"
   ]
  },
  "Zacess Yellow on Black": {
   "background": "#000000",
-  "foreground": "#ffffff",
-  "selection": "#0a2257",
+  "foreground": "#ffeb3b",
+  "selection": "#09bcc4",
   "palette": [
    "#a3a3a3",
    "#ffa79b",
-   "#82d085",
-   "#e5b851",
+   "#01dc3f",
+   "#edb618",
    "#90c1ff",
-   "#f2a4eb",
+   "#fd9cf8",
    "#1fd3d3",
    "#d9d9d9",
    "#c8c8c8",
    "#ffd5ce",
-   "#a2f1a4",
+   "#3cff5d",
    "#ffda8a",
    "#c9e0ff",
    "#ffd0fa",
-   "#55f4f3",
+   "#00f7f5",
    "#ffffff"
   ]
  },
@@ -18213,29 +20352,6 @@
    "#cf86c1",
    "#65b8c1",
    "#888f94"
-  ]
- },
- "Zenbones Light": {
-  "background": "#f0edec",
-  "foreground": "#2c363c",
-  "selection": "#cbd9e3",
-  "palette": [
-   "#f0edec",
-   "#a8334c",
-   "#4f6c31",
-   "#944927",
-   "#286486",
-   "#88507d",
-   "#3b8992",
-   "#2c363c",
-   "#b5a7a0",
-   "#94253e",
-   "#3f5a22",
-   "#803d1c",
-   "#1d5573",
-   "#7b3b70",
-   "#2b747c",
-   "#4f5e68"
   ]
  },
  "Zenburn": {
@@ -18443,6 +20559,29 @@
    "#633750",
    "#154b4e",
    "#e7ecf2"
+  ]
+ },
+ "everslate": {
+  "background": "#191f21",
+  "foreground": "#ede6d5",
+  "selection": "#2c5561",
+  "palette": [
+   "#66717d",
+   "#cf7677",
+   "#6e9e8b",
+   "#b7875a",
+   "#4196c7",
+   "#9583b8",
+   "#6997a7",
+   "#ede6d5",
+   "#819298",
+   "#ff918e",
+   "#8bbe95",
+   "#dbbc7f",
+   "#7fbbb3",
+   "#d699b6",
+   "#8bbaca",
+   "#f8f5e5"
   ]
  },
  "eyesclosed": {
@@ -18742,6 +20881,29 @@
    "#902fbd",
    "#00678d",
    "#e5e5ea"
+  ]
+ },
+ "mistpine": {
+  "background": "#0b1f27",
+  "foreground": "#c4c9d0",
+  "selection": "#26414a",
+  "palette": [
+   "#0f272e",
+   "#be7356",
+   "#8a9a5b",
+   "#c2a55b",
+   "#6f8fa8",
+   "#9a88a8",
+   "#5f9a96",
+   "#a7b0bb",
+   "#546b76",
+   "#d08a6e",
+   "#a9b97a",
+   "#dcc27e",
+   "#93afc4",
+   "#b8a8c6",
+   "#86bcb6",
+   "#d0d1d6"
   ]
  },
  "novmbr": {

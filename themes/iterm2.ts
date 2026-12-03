@@ -1,8 +1,8 @@
 import SOURCE from './iterm2.json'
 import type { ThemeDef } from './themes.ts'
 
-// Converts Ghostty's terminal themes (themes/iterm2.json, written by
-// themes/import-ghostty.ts) into makeColors input, one ThemeDef each.
+// Converts the iTerm2 Color Schemes' Ghostty-format themes (themes/iterm2.json,
+// written by themes/import-iterm2.ts) into makeColors input, one ThemeDef each.
 //
 // Surfaces, after look.md: surface-0 is the darkest and each later one as light or
 // lighter; in light mode surface-2 and surface-3 match.

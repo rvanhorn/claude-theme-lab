@@ -1,13 +1,25 @@
-// Reads Ghostty's bundled terminal themes and writes themes/iterm2.json, the source
-// themes/iterm2.ts converts into looks. The build reads only the JSON, so it runs
-// without Ghostty installed. Run this again after a Ghostty update:
-//   bun themes/import-ghostty.ts
-import { readdir } from 'node:fs/promises'
+// Downloads the Ghostty-format themes from the iTerm2 Color Schemes repository on
+// GitHub and writes themes/iterm2.json, the source themes/iterm2.ts converts into
+// looks. The build reads only the JSON, so it runs offline. Needs git. Run this
+// again to pick up new themes:
+//   bun themes/import-iterm2.ts
+import { mkdtemp, readdir, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+
+import { $ } from 'bun'
 
 import type { GhosttySource } from './iterm2.ts'
 
-const DIR = '/Applications/Ghostty.app/Contents/Resources/ghostty/themes'
+const REPO = 'https://github.com/mbadolato/iTerm2-Color-Schemes.git'
 const HEX = /^#?([0-9a-f]{6})$/i
+
+// A shallow, sparse clone fetches only the ghostty folder, not the screenshots.
+const clone = await mkdtemp(join(tmpdir(), 'iterm2-color-schemes-'))
+await $`git clone --quiet --depth 1 --filter=blob:none --sparse ${REPO} ${clone}`
+await $`git -C ${clone} sparse-checkout set ghostty`
+const commit = (await $`git -C ${clone} rev-parse HEAD`.text()).trim()
+const DIR = join(clone, 'ghostty')
 
 const out: Record<string, GhosttySource> = {}
 const skipped: string[] = []
@@ -45,6 +57,8 @@ for (const name of (await readdir(DIR)).sort()) {
   out[name] = colors as GhosttySource
 }
 
+await rm(clone, { recursive: true, force: true })
+
 await Bun.write(`${import.meta.dir}/iterm2.json`, `${JSON.stringify(out, null, 1)}\n`)
-console.log(`Wrote themes/iterm2.json with ${Object.keys(out).length} iTerm2 Color Schemes themes`)
+console.log(`Wrote themes/iterm2.json with ${Object.keys(out).length} iTerm2 Color Schemes themes from commit ${commit}`)
 if (skipped.length > 0) console.log(`Skipped ${skipped.length}:\n${skipped.join('\n')}`)
