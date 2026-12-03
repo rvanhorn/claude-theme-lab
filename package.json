@@ -5,6 +5,7 @@
   "scripts": {
     "build": "bun build.ts",
     "lab": "bun build.ts && open site/index.html",
+    "og": "bun build.ts && bun og.ts",
     "check": "bun build.ts && tsc -p tsconfig.json && tsc -p tsconfig.mod.json && claude plugin validate mod && claude plugin test mod"
   },
   "devDependencies": {

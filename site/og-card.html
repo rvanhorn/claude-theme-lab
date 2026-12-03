@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Claude Theme Lab Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* The Open Graph card, 1280 by 640: the site's link preview and the repository's social preview.
+   og.ts fills in the themes and renders it to site/og.png. Colors are the DESIGN.md tokens. */
+:root{color-scheme:dark;--page:#101114;--ink:#e4e6ea;--muted:#a4a8b1;--accent:#8fb3f0;--line:#ffffff1f;--logo-green:#7cc77a;--logo-blue:#70b4e5;--logo-purple:#a98cf0;--logo-pink:#e5738f;--r-window:14px}
+/* macOS's own window buttons, the same in every theme, as the site draws them. */
+:root{--close:#ff5f57;--minimize:#febc2e;--zoom:#28c840}
+*{box-sizing:border-box}
+html,body{margin:0;width:1280px;height:640px;overflow:hidden;background:var(--page);color:var(--ink);font-family:Geist,system-ui,sans-serif}
+i{display:block;font-style:normal}
+.text{position:absolute;left:72px;top:72px;bottom:72px;width:580px;display:flex;flex-direction:column;gap:24px}
+.title{display:flex;align-items:center;gap:20px}
+.title svg{display:block}
+.name{margin:0;font-size:60px;line-height:1.02;letter-spacing:-.01em;white-space:nowrap}
+.name span{display:block;font-weight:600}
+.name b{display:block;font-weight:800}
+/* The tagline and address start where the logo's drawing starts, inside its box; the script sets --indent. */
+.tag{margin:0;padding-left:var(--indent);font-size:34px;line-height:1.3;color:var(--muted)}
+.url{margin:auto 0 0;padding-left:var(--indent);font-size:30px;font-weight:500;color:var(--accent)}
+.grid{position:absolute;left:640px;top:-90px;display:grid;grid-template-columns:repeat(3,240px);gap:24px;transform:rotate(-10deg);transform-origin:0 0}
+.win{display:block;box-shadow:0 0 0 1px var(--line);border-radius:var(--r-window)}
+</style>
+</head>
+<body>
+<div class="text">
+  <div class="title"><span id="logo"></span><p class="name" id="name"><span>Claude</span><b>Theme Lab</b></p></div>
+  <p class="tag">Preview and apply themes for the Claude desktop app.</p>
+  <p class="url">rvanhorn.github.io/claude-theme-lab</p>
+</div>
+<div class="grid" id="grid"></div>
+<script>
+const THEMES = /*THEMES*/[];
+</script>
+<script>
+// OKLCH, to sort backgrounds into hue families as the Theme Lab's filters do.
+const lin = c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+function oklch(hex) {
+  if (!/^#[0-9a-f]{6}/i.test(hex)) return { L: 0, C: 0, H: 0 };
+  const [r, g, b] = [1, 3, 5].map(i => lin(parseInt(hex.slice(i, i + 2), 16) / 255));
+  const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b);
+  const m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b);
+  const s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+  const L = .2104542553 * l + .7936177850 * m - .0040720468 * s;
+  const A = 1.9779984951 * l - 2.4285922050 * m + .4505937099 * s;
+  const B = .0259040371 * l + .7827717662 * m - .8086757660 * s;
+  return { L, C: Math.hypot(A, B), H: (Math.atan2(B, A) * 180 / Math.PI + 360) % 360 };
+}
+const HUES = [['Red', 0, 45], ['Orange', 45, 80], ['Yellow', 80, 120], ['Green', 120, 170], ['Cyan', 170, 235], ['Blue', 235, 285], ['Purple', 285, 330], ['Pink', 330, 361]];
+const family = hex => HUES.find(([, a, b]) => oklch(hex).H >= a && oklch(hex).H < b)[0];
+
+// A drawing of a theme's window: sidebar, a user bubble, the accent, two text lines, and the window buttons.
+function mini(t, w, h) {
+  const A = t.anchors, u = [].concat(t.style.UserMessage || [])[0] || {};
+  const bub = u.backgroundColor && u.backgroundColor.startsWith('#') ? u.backgroundColor : A['surface-2'];
+  const box = (l, tp, ww, hh, bg, extra = '') => `<i style="position:absolute;left:${l}%;top:${tp}%;width:${ww}%;height:${hh}%;background:${bg};${extra}"></i>`;
+  const dot = c => `<i style="width:${w * .028}px;height:${w * .028}px;border-radius:50%;background:${c}"></i>`;
+  return `<span class="win" style="position:relative;overflow:hidden;width:${w}px;height:${h}px;background:${A['surface-1']}">`
+    + box(0, 0, 24, 100, A['surface-0'])
+    + box(52, 16, 38, 16, bub, 'border-radius:4px')
+    + box(32, 44, 28, 7, t.tokens.accent, 'border-radius:3px')
+    + box(32, 58, 46, 6, A['text-primary'], 'border-radius:3px;opacity:.55')
+    + box(32, 70, 36, 6, A['text-primary'], 'border-radius:3px;opacity:.55')
+    + `<span style="position:absolute;left:${w * .04}px;top:${w * .04}px;display:flex;gap:${w * .018}px">${dot('var(--close)')}${dot('var(--minimize)')}${dot('var(--zoom)')}</span>`
+    + '</span>';
+}
+
+// Thirteen colorful dark themes, taken a round at a time across the hue families: each round adds
+// the background tint nearest a moderate chroma left in each family. Shown in that order, so
+// neighboring windows come from different families. Two light themes, one warm and one cool, go in two
+// well-seen, non-adjacent cells: most light themes are warm cream, so the cool one is the most
+// tinted of the few with a hue from 130 to 300 degrees.
+const T = THEMES.filter(t => t.anchors && t.tokens.accent);
+const tint = t => oklch(t.anchors['surface-1']).C;
+const hueOf = t => oklch(t.anchors['surface-1']).H;
+const DARK_C = .05, WARM_C = .06;
+const dark = T.filter(t => t.mode !== 'light' && tint(t) > .025).sort((a, b) => Math.abs(tint(a) - DARK_C) - Math.abs(tint(b) - DARK_C));
+const byFamily = HUES.map(([f]) => dark.filter(t => family(t.anchors['surface-1']) === f));
+const picks = [];
+for (let round = 0; picks.length < 13; round++) {
+  for (const list of byFamily) if (list[round] && picks.length < 13) picks.push(list[round]);
+}
+const lights = T.filter(t => t.mode === 'light');
+const warm = lights.filter(t => hueOf(t) >= 40 && hueOf(t) < 130).sort((a, b) => Math.abs(tint(a) - WARM_C) - Math.abs(tint(b) - WARM_C))[0];
+const cool = lights.filter(t => hueOf(t) >= 130 && hueOf(t) < 300).sort((a, b) => tint(b) - tint(a))[0];
+const cells = [...picks];
+cells.splice(4, 0, warm);
+cells.splice(9, 0, cool);
+document.getElementById('grid').innerHTML = cells.map(t => mini(t, 240, 150)).join('');
+
+// The Fan Deck logo, as tall as the two-line name beside it.
+const size = Math.round(document.getElementById('name').getBoundingClientRect().height);
+// The upright slat starts 6 units into the logo's 32-unit box.
+document.body.style.setProperty('--indent', `${Math.round(size * 6 / 32)}px`);
+document.getElementById('logo').innerHTML = `<svg viewBox="0 0 32 32" width="${size}" height="${size}" aria-hidden="true"><defs><rect id="fd-s" x="5" y="3" width="8" height="26" rx="2.5"/><mask id="fd-m0" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><g stroke="#000" stroke-width="1.4"><use href="#fd-s" transform="rotate(22 9 25)"/><use href="#fd-s" transform="rotate(44 9 25)"/><use href="#fd-s" transform="rotate(66 9 25)"/></g></mask><mask id="fd-m1" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><g stroke="#000" stroke-width="1.4"><use href="#fd-s" transform="rotate(44 9 25)"/><use href="#fd-s" transform="rotate(66 9 25)"/></g></mask><mask id="fd-m2" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><use href="#fd-s" transform="rotate(66 9 25)" stroke="#000" stroke-width="1.4"/></mask><mask id="fd-m3" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><circle cx="9" cy="25" r="1.6"/></mask></defs><g transform="translate(1 0)"><g mask="url(#fd-m0)"><use href="#fd-s" fill="var(--logo-green)"/></g><g mask="url(#fd-m1)"><use href="#fd-s" transform="rotate(22 9 25)" fill="var(--logo-blue)"/></g><g mask="url(#fd-m2)"><use href="#fd-s" transform="rotate(44 9 25)" fill="var(--logo-purple)"/></g><g mask="url(#fd-m3)"><use href="#fd-s" transform="rotate(66 9 25)" fill="var(--logo-pink)"/></g></g></svg>`;
+</script>
+</body>
+</html>
