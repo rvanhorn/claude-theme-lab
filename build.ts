@@ -90,9 +90,10 @@ if (!template.includes(marker)) {
 await Bun.write(`${here}/site/index.html`, template.replace(marker, json))
 console.log(`Wrote site/index.html with ${data.length} themes`)
 
-// Hand-tuned looks go in whole. A Ghostty look is only its makeColors input, which
-// the mod runs through its own copy of makeColors when the look is applied.
-const looks: Record<string, { name: string; look: ThemeSetArgs }> = {}
+// Hand-tuned looks go in whole, with the makeColors input a custom look based on one
+// starts from. A Ghostty look is only its makeColors input, which the mod runs through
+// its own copy of makeColors when the look is applied.
+const looks: Record<string, { name: string; look: ThemeSetArgs; input: ThemeDef['input'] }> = {}
 const ghostty: string[] = []
 for (const { def, theme } of made) {
   if (def.group === 'ghostty') {
@@ -102,7 +103,7 @@ for (const { def, theme } of made) {
   const look: ThemeSetArgs = { colors: theme }
   if (def.backdrop) look.backdrop = def.backdrop
   if (def.style) look.style = def.style
-  looks[def.id] = { name: def.name, look }
+  looks[def.id] = { name: def.name, look, input: def.input }
 }
 const scenes = Object.fromEntries(made.flatMap(m => (m.sceneName && m.scene ? [[m.sceneName, m.scene]] : [])))
 
@@ -116,7 +117,7 @@ await Bun.write(
     '',
     `export const SITE = ${JSON.stringify(SITE)}`,
     '',
-    `export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = ${JSON.stringify(looks, null, 2)}`,
+    `export const LOOKS: Record<string, { name: string; look: ThemeSetArgs; input: Parameters<typeof makeColors>[0] }> = ${JSON.stringify(looks, null, 2)}`,
     '',
     'export const GHOSTTY: Record<string, { name: string; input: Parameters<typeof makeColors>[0] }> = {',
     ...ghostty,

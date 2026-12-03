@@ -5,7 +5,7 @@ import type { makeColors } from './make-colors.js'
 
 export const SITE = "https://rvanhorn.github.io/claude-theme-lab/"
 
-export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
+export const LOOKS: Record<string, { name: string; look: ThemeSetArgs; input: Parameters<typeof makeColors>[0] }> = {
   "night-lagoon": {
     "name": "Night Lagoon",
     "look": {
@@ -150,6 +150,35 @@ export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
             "code"
           ],
           "color": "#a3b1b0"
+        }
+      }
+    },
+    "input": {
+      "label": "Night Lagoon",
+      "only": "dark",
+      "roles": {
+        "accent": "#80cbc4",
+        "danger": "#f07178",
+        "success": "#c3e88d",
+        "warning": "#ffcb6b",
+        "pro": "#c792ea"
+      },
+      "dark": {
+        "gray": {
+          "anchors": {
+            "surface-0": "#0f1113",
+            "surface-1": "#141619",
+            "surface-2": "#1b1e23",
+            "surface-3": "#22252b",
+            "text-primary": "#d0dee6",
+            "text-secondary": "#a3b1b0",
+            "text-muted": "#8f9a9f"
+          }
+        },
+        "git": {
+          "added": "#9dbb7a",
+          "removed": "#d47f89",
+          "modified": "#82aaff"
         }
       }
     }
@@ -333,6 +362,35 @@ export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
           "color": "#a8957d"
         }
       }
+    },
+    "input": {
+      "label": "Midnight Library",
+      "only": "dark",
+      "roles": {
+        "accent": "#d9b25e",
+        "danger": "#e0675a",
+        "success": "#9cbf6e",
+        "warning": "#f08a3c",
+        "pro": "#b08cd9"
+      },
+      "dark": {
+        "gray": {
+          "anchors": {
+            "surface-0": "#140e0c",
+            "surface-1": "#1a1310",
+            "surface-2": "#221915",
+            "surface-3": "#2a201b",
+            "text-primary": "#f3e6d3",
+            "text-secondary": "#d1bfa6",
+            "text-muted": "#a8957d"
+          }
+        },
+        "git": {
+          "added": "#9cbf6e",
+          "removed": "#e0675a",
+          "modified": "#d9b25e"
+        }
+      }
     }
   },
   "blueprint": {
@@ -510,6 +568,35 @@ export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
           "paddingX": 8
         }
       }
+    },
+    "input": {
+      "label": "Blueprint",
+      "only": "dark",
+      "roles": {
+        "accent": "#7cc4ff",
+        "danger": "#ff7a7a",
+        "success": "#8ef0b0",
+        "warning": "#ffd166",
+        "pro": "#c3a6ff"
+      },
+      "dark": {
+        "gray": {
+          "anchors": {
+            "surface-0": "#0a1f3a",
+            "surface-1": "#0c2442",
+            "surface-2": "#0f2a4c",
+            "surface-3": "#123055",
+            "text-primary": "#f4f8ff",
+            "text-secondary": "#cfe0f7",
+            "text-muted": "#a9c3e6"
+          }
+        },
+        "git": {
+          "added": "#8ef0b0",
+          "removed": "#ff7a7a",
+          "modified": "#7cc4ff"
+        }
+      }
     }
   },
   "aurora": {
@@ -670,6 +757,35 @@ export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
           "backgroundColor": "#0f1b23",
           "radius": 14,
           "paddingX": 12
+        }
+      }
+    },
+    "input": {
+      "label": "Aurora",
+      "only": "dark",
+      "roles": {
+        "accent": "#5df2b0",
+        "danger": "#ff7096",
+        "success": "#9bf27a",
+        "warning": "#f7d36b",
+        "pro": "#b18cff"
+      },
+      "dark": {
+        "gray": {
+          "anchors": {
+            "surface-0": "#060d12",
+            "surface-1": "#0a131a",
+            "surface-2": "#0f1b23",
+            "surface-3": "#14222c",
+            "text-primary": "#eaf7f5",
+            "text-secondary": "#b7d3d0",
+            "text-muted": "#8fb0ad"
+          }
+        },
+        "git": {
+          "added": "#9bf27a",
+          "removed": "#ff7096",
+          "modified": "#5df2b0"
         }
       }
     }
@@ -890,6 +1006,35 @@ export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
           "paddingX": 8
         }
       }
+    },
+    "input": {
+      "label": "Trailhead",
+      "only": "dark",
+      "roles": {
+        "accent": "#f2a541",
+        "danger": "#ef6a5b",
+        "success": "#8fd16a",
+        "warning": "#f7dc6f",
+        "pro": "#7fb8e6"
+      },
+      "dark": {
+        "gray": {
+          "anchors": {
+            "surface-0": "#0c120e",
+            "surface-1": "#111813",
+            "surface-2": "#172019",
+            "surface-3": "#1d271f",
+            "text-primary": "#e9f0e4",
+            "text-secondary": "#bfcdb8",
+            "text-muted": "#95a68e"
+          }
+        },
+        "git": {
+          "added": "#8fd16a",
+          "removed": "#ef6a5b",
+          "modified": "#f2a541"
+        }
+      }
     }
   },
   "github-dark": {
@@ -1033,6 +1178,38 @@ export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
           "paddingX": 8
         }
       }
+    },
+    "input": {
+      "label": "GitHub Dark",
+      "only": "dark",
+      "codeTheme": {
+        "dark": "github-dark-default"
+      },
+      "roles": {
+        "accent": "#2f81f7",
+        "danger": "#f85149",
+        "success": "#3fb950",
+        "warning": "#d29922",
+        "pro": "#a371f7"
+      },
+      "dark": {
+        "gray": {
+          "anchors": {
+            "surface-0": "#010409",
+            "surface-1": "#0d1117",
+            "surface-2": "#161b22",
+            "surface-3": "#1c2128",
+            "text-primary": "#e6edf3",
+            "text-secondary": "#c9d1d9",
+            "text-muted": "#8d96a0"
+          }
+        },
+        "git": {
+          "added": "#3fb950",
+          "removed": "#f85149",
+          "modified": "#d29922"
+        }
+      }
     }
   },
   "one-dark-pro": {
@@ -1166,6 +1343,38 @@ export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
             "code"
           ],
           "color": "#56b6c2"
+        }
+      }
+    },
+    "input": {
+      "label": "One Dark Pro",
+      "only": "dark",
+      "codeTheme": {
+        "dark": "one-dark-pro"
+      },
+      "roles": {
+        "accent": "#61afef",
+        "danger": "#e06c75",
+        "success": "#98c379",
+        "warning": "#e5c07b",
+        "pro": "#c678dd"
+      },
+      "dark": {
+        "gray": {
+          "anchors": {
+            "surface-0": "#21252b",
+            "surface-1": "#282c34",
+            "surface-2": "#2c313c",
+            "surface-3": "#323842",
+            "text-primary": "#d7dae0",
+            "text-secondary": "#abb2bf",
+            "text-muted": "#959ba6"
+          }
+        },
+        "git": {
+          "added": "#98c379",
+          "removed": "#e06c75",
+          "modified": "#d19a66"
         }
       }
     }
@@ -1306,6 +1515,38 @@ export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
           "color": "#8be9fd"
         }
       }
+    },
+    "input": {
+      "label": "Dracula",
+      "only": "dark",
+      "codeTheme": {
+        "dark": "dracula"
+      },
+      "roles": {
+        "accent": "#bd93f9",
+        "danger": "#ff5555",
+        "success": "#50fa7b",
+        "warning": "#ffb86c",
+        "pro": "#ff79c6"
+      },
+      "dark": {
+        "gray": {
+          "anchors": {
+            "surface-0": "#21222c",
+            "surface-1": "#282a36",
+            "surface-2": "#343746",
+            "surface-3": "#3a3c4e",
+            "text-primary": "#f8f8f2",
+            "text-secondary": "#d6d8e6",
+            "text-muted": "#a2acd6"
+          }
+        },
+        "git": {
+          "added": "#50fa7b",
+          "removed": "#ff5555",
+          "modified": "#ffb86c"
+        }
+      }
     }
   },
   "ayu-mirage": {
@@ -1442,6 +1683,38 @@ export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
           "color": "#73d0ff"
         }
       }
+    },
+    "input": {
+      "label": "Ayu Mirage",
+      "only": "dark",
+      "codeTheme": {
+        "dark": "ayu-mirage"
+      },
+      "roles": {
+        "accent": "#ffcc66",
+        "danger": "#ff6666",
+        "success": "#87d96c",
+        "warning": "#ffa659",
+        "pro": "#dfbfff"
+      },
+      "dark": {
+        "gray": {
+          "anchors": {
+            "surface-0": "#1f2430",
+            "surface-1": "#242936",
+            "surface-2": "#2a3040",
+            "surface-3": "#303747",
+            "text-primary": "#e2ded3",
+            "text-secondary": "#cccac2",
+            "text-muted": "#9aa3ae"
+          }
+        },
+        "git": {
+          "added": "#87d96c",
+          "removed": "#f28779",
+          "modified": "#80bfff"
+        }
+      }
     }
   },
   "monokai": {
@@ -1576,6 +1849,38 @@ export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
             "code"
           ],
           "color": "#66d9ef"
+        }
+      }
+    },
+    "input": {
+      "label": "Monokai",
+      "only": "dark",
+      "codeTheme": {
+        "dark": "monokai"
+      },
+      "roles": {
+        "accent": "#66d9ef",
+        "danger": "#f92672",
+        "success": "#a6e22e",
+        "warning": "#fd971f",
+        "pro": "#ae81ff"
+      },
+      "dark": {
+        "gray": {
+          "anchors": {
+            "surface-0": "#1e1f1c",
+            "surface-1": "#272822",
+            "surface-2": "#31322b",
+            "surface-3": "#3e3d32",
+            "text-primary": "#f8f8f2",
+            "text-secondary": "#cfcfc2",
+            "text-muted": "#a8a28a"
+          }
+        },
+        "git": {
+          "added": "#a6e22e",
+          "removed": "#f92672",
+          "modified": "#e6db74"
         }
       }
     }
@@ -1716,6 +2021,38 @@ export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
           "color": "#7fdbca"
         }
       }
+    },
+    "input": {
+      "label": "Night Owl",
+      "only": "dark",
+      "codeTheme": {
+        "dark": "night-owl"
+      },
+      "roles": {
+        "accent": "#82aaff",
+        "danger": "#ef5350",
+        "success": "#addb67",
+        "warning": "#ecc48d",
+        "pro": "#c792ea"
+      },
+      "dark": {
+        "gray": {
+          "anchors": {
+            "surface-0": "#010e1a",
+            "surface-1": "#011627",
+            "surface-2": "#0b2942",
+            "surface-3": "#0e2d48",
+            "text-primary": "#e2e8f2",
+            "text-secondary": "#d6deeb",
+            "text-muted": "#9fb3c8"
+          }
+        },
+        "git": {
+          "added": "#addb67",
+          "removed": "#ef5350",
+          "modified": "#82aaff"
+        }
+      }
     }
   },
   "tokyo-night": {
@@ -1854,6 +2191,38 @@ export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
           "backgroundColor": "#16161e",
           "radius": 6,
           "paddingX": 8
+        }
+      }
+    },
+    "input": {
+      "label": "Tokyo Night",
+      "only": "dark",
+      "codeTheme": {
+        "dark": "tokyo-night"
+      },
+      "roles": {
+        "accent": "#7aa2f7",
+        "danger": "#f7768e",
+        "success": "#9ece6a",
+        "warning": "#e0af68",
+        "pro": "#bb9af7"
+      },
+      "dark": {
+        "gray": {
+          "anchors": {
+            "surface-0": "#16161e",
+            "surface-1": "#1a1b26",
+            "surface-2": "#1f2335",
+            "surface-3": "#24283b",
+            "text-primary": "#c0caf5",
+            "text-secondary": "#a9b1d6",
+            "text-muted": "#8a93bd"
+          }
+        },
+        "git": {
+          "added": "#9ece6a",
+          "removed": "#f7768e",
+          "modified": "#7aa2f7"
         }
       }
     }
@@ -2013,6 +2382,38 @@ export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
           "color": "#36f9f6"
         }
       }
+    },
+    "input": {
+      "label": "SynthWave '84",
+      "only": "dark",
+      "codeTheme": {
+        "dark": "synthwave-84"
+      },
+      "roles": {
+        "accent": "#ff7edb",
+        "danger": "#fe4450",
+        "success": "#72f1b8",
+        "warning": "#fede5d",
+        "pro": "#36f9f6"
+      },
+      "dark": {
+        "gray": {
+          "anchors": {
+            "surface-0": "#171520",
+            "surface-1": "#262335",
+            "surface-2": "#2a2139",
+            "surface-3": "#34294f",
+            "text-primary": "#f4eeff",
+            "text-secondary": "#d4c8f0",
+            "text-muted": "#aba6d0"
+          }
+        },
+        "git": {
+          "added": "#72f1b8",
+          "removed": "#fe4450",
+          "modified": "#fede5d"
+        }
+      }
     }
   },
   "catppuccin-mocha": {
@@ -2151,6 +2552,38 @@ export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
           "paddingX": 10
         }
       }
+    },
+    "input": {
+      "label": "Catppuccin Mocha",
+      "only": "dark",
+      "codeTheme": {
+        "dark": "catppuccin-mocha"
+      },
+      "roles": {
+        "accent": "#cba6f7",
+        "danger": "#f38ba8",
+        "success": "#a6e3a1",
+        "warning": "#fab387",
+        "pro": "#89b4fa"
+      },
+      "dark": {
+        "gray": {
+          "anchors": {
+            "surface-0": "#181825",
+            "surface-1": "#1e1e2e",
+            "surface-2": "#313244",
+            "surface-3": "#313244",
+            "text-primary": "#cdd6f4",
+            "text-secondary": "#bac2de",
+            "text-muted": "#a6adc8"
+          }
+        },
+        "git": {
+          "added": "#a6e3a1",
+          "removed": "#f38ba8",
+          "modified": "#f9e2af"
+        }
+      }
     }
   },
   "nord": {
@@ -2284,6 +2717,38 @@ export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
             "code"
           ],
           "color": "#81a1c1"
+        }
+      }
+    },
+    "input": {
+      "label": "Nord",
+      "only": "dark",
+      "codeTheme": {
+        "dark": "nord"
+      },
+      "roles": {
+        "accent": "#88c0d0",
+        "danger": "#bf616a",
+        "success": "#a3be8c",
+        "warning": "#ebcb8b",
+        "pro": "#b48ead"
+      },
+      "dark": {
+        "gray": {
+          "anchors": {
+            "surface-0": "#242933",
+            "surface-1": "#2e3440",
+            "surface-2": "#3b4252",
+            "surface-3": "#3f4758",
+            "text-primary": "#eceff4",
+            "text-secondary": "#d8dee9",
+            "text-muted": "#aab3c5"
+          }
+        },
+        "git": {
+          "added": "#a3be8c",
+          "removed": "#bf616a",
+          "modified": "#ebcb8b"
         }
       }
     }
@@ -2425,6 +2890,38 @@ export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
             "code"
           ],
           "color": "#8ec07c"
+        }
+      }
+    },
+    "input": {
+      "label": "Gruvbox",
+      "only": "dark",
+      "codeTheme": {
+        "dark": "gruvbox-dark-medium"
+      },
+      "roles": {
+        "accent": "#fabd2f",
+        "danger": "#fb4934",
+        "success": "#b8bb26",
+        "warning": "#fe8019",
+        "pro": "#d3869b"
+      },
+      "dark": {
+        "gray": {
+          "anchors": {
+            "surface-0": "#1d2021",
+            "surface-1": "#282828",
+            "surface-2": "#32302f",
+            "surface-3": "#3c3836",
+            "text-primary": "#ebdbb2",
+            "text-secondary": "#d5c4a1",
+            "text-muted": "#a89984"
+          }
+        },
+        "git": {
+          "added": "#b8bb26",
+          "removed": "#fb4934",
+          "modified": "#83a598"
         }
       }
     }
@@ -2591,6 +3088,38 @@ export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
           "color": "#7fb4ca"
         }
       }
+    },
+    "input": {
+      "label": "Kanagawa",
+      "only": "dark",
+      "codeTheme": {
+        "dark": "kanagawa-wave"
+      },
+      "roles": {
+        "accent": "#7e9cd8",
+        "danger": "#e46876",
+        "success": "#98bb6c",
+        "warning": "#ff9e3b",
+        "pro": "#957fb8"
+      },
+      "dark": {
+        "gray": {
+          "anchors": {
+            "surface-0": "#16161d",
+            "surface-1": "#1f1f28",
+            "surface-2": "#2a2a37",
+            "surface-3": "#363646",
+            "text-primary": "#dcd7ba",
+            "text-secondary": "#c8c093",
+            "text-muted": "#9e9b8e"
+          }
+        },
+        "git": {
+          "added": "#76946a",
+          "removed": "#c34043",
+          "modified": "#dca561"
+        }
+      }
     }
   },
   "rose-pine": {
@@ -2744,6 +3273,38 @@ export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
           "paddingX": 8
         }
       }
+    },
+    "input": {
+      "label": "Rosé Pine",
+      "only": "dark",
+      "codeTheme": {
+        "dark": "rose-pine"
+      },
+      "roles": {
+        "accent": "#ebbcba",
+        "danger": "#eb6f92",
+        "success": "#9ccfd8",
+        "warning": "#f6c177",
+        "pro": "#c4a7e7"
+      },
+      "dark": {
+        "gray": {
+          "anchors": {
+            "surface-0": "#16141f",
+            "surface-1": "#191724",
+            "surface-2": "#1f1d2e",
+            "surface-3": "#26233a",
+            "text-primary": "#e0def4",
+            "text-secondary": "#c4c1dd",
+            "text-muted": "#908caa"
+          }
+        },
+        "git": {
+          "added": "#9ccfd8",
+          "removed": "#eb6f92",
+          "modified": "#ebbcba"
+        }
+      }
     }
   },
   "everforest": {
@@ -2877,6 +3438,38 @@ export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
             "code"
           ],
           "color": "#7fbbb3"
+        }
+      }
+    },
+    "input": {
+      "label": "Everforest",
+      "only": "dark",
+      "codeTheme": {
+        "dark": "everforest-dark"
+      },
+      "roles": {
+        "accent": "#a7c080",
+        "danger": "#e67e80",
+        "success": "#83c092",
+        "warning": "#dbbc7f",
+        "pro": "#d699b6"
+      },
+      "dark": {
+        "gray": {
+          "anchors": {
+            "surface-0": "#232a2e",
+            "surface-1": "#2d353b",
+            "surface-2": "#343f44",
+            "surface-3": "#384247",
+            "text-primary": "#ece2c8",
+            "text-secondary": "#d3c6aa",
+            "text-muted": "#a6b0a0"
+          }
+        },
+        "git": {
+          "added": "#a7c080",
+          "removed": "#e67e80",
+          "modified": "#7fbbb3"
         }
       }
     }
@@ -3015,6 +3608,38 @@ export const LOOKS: Record<string, { name: string; look: ThemeSetArgs }> = {
             "code"
           ],
           "color": "#93a1a1"
+        }
+      }
+    },
+    "input": {
+      "label": "Solarized Dark",
+      "only": "dark",
+      "codeTheme": {
+        "dark": "solarized-dark"
+      },
+      "roles": {
+        "accent": "#268bd2",
+        "danger": "#dc322f",
+        "success": "#859900",
+        "warning": "#b58900",
+        "pro": "#6c71c4"
+      },
+      "dark": {
+        "gray": {
+          "anchors": {
+            "surface-0": "#00212b",
+            "surface-1": "#002b36",
+            "surface-2": "#073642",
+            "surface-3": "#0a3d4a",
+            "text-primary": "#eee8d5",
+            "text-secondary": "#b4c0c0",
+            "text-muted": "#93a1a1"
+          }
+        },
+        "git": {
+          "added": "#859900",
+          "removed": "#dc322f",
+          "modified": "#b58900"
         }
       }
     }
