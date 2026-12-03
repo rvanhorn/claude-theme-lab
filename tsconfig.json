@@ -13,7 +13,7 @@
   "include": [
     "/private/tmp/claude-501/bundled-skills/2.1.334/1cc7557df5303a2ec616d916e43f09e6/plugin-authoring/types/claude-code.d.ts",
     "themes/themes.ts",
-    "themes/ghostty.ts",
+    "themes/iterm2.ts",
     "themes/scenes.ts",
     "themes/make-colors.d.ts"
   ]

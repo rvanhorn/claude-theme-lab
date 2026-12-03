@@ -1,7 +1,7 @@
-import SOURCE from './ghostty.json'
+import SOURCE from './iterm2.json'
 import type { ThemeDef } from './themes.ts'
 
-// Converts Ghostty's terminal themes (themes/ghostty.json, written by
+// Converts Ghostty's terminal themes (themes/iterm2.json, written by
 // themes/import-ghostty.ts) into makeColors input, one ThemeDef each.
 //
 // Surfaces, after look.md: surface-0 is the darkest and each later one as light or
@@ -133,8 +133,8 @@ export const convert = (name: string, src: GhosttySource): ThemeDef => {
     id: `ghostty-${slug(name)}`,
     group: 'ghostty',
     name,
-    tagline: `Ghostty's ${name} terminal theme: its background and selection as the surfaces, its foreground as the text, its ANSI colors as the roles.`,
-    notes: [light ? 'Light' : 'Dark', 'Converted from Ghostty', 'No backdrop or message style'],
+    tagline: `${name} from the iTerm2 Color Schemes collection: its background and selection as the surfaces, its foreground as the text, its ANSI colors as the roles.`,
+    notes: [light ? 'Light' : 'Dark', 'Converted from iTerm2 Color Schemes', 'No backdrop or message style'],
     input: {
       label: name,
       only: light ? 'light' : 'dark',

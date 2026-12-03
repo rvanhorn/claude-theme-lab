@@ -1,10 +1,10 @@
-// Reads Ghostty's bundled terminal themes and writes themes/ghostty.json, the source
-// themes/ghostty.ts converts into looks. The build reads only the JSON, so it runs
+// Reads Ghostty's bundled terminal themes and writes themes/iterm2.json, the source
+// themes/iterm2.ts converts into looks. The build reads only the JSON, so it runs
 // without Ghostty installed. Run this again after a Ghostty update:
 //   bun themes/import-ghostty.ts
 import { readdir } from 'node:fs/promises'
 
-import type { GhosttySource } from './ghostty.ts'
+import type { GhosttySource } from './iterm2.ts'
 
 const DIR = '/Applications/Ghostty.app/Contents/Resources/ghostty/themes'
 const HEX = /^#?([0-9a-f]{6})$/i
@@ -45,6 +45,6 @@ for (const name of (await readdir(DIR)).sort()) {
   out[name] = colors as GhosttySource
 }
 
-await Bun.write(`${import.meta.dir}/ghostty.json`, `${JSON.stringify(out, null, 1)}\n`)
-console.log(`Wrote themes/ghostty.json with ${Object.keys(out).length} Ghostty themes`)
+await Bun.write(`${import.meta.dir}/iterm2.json`, `${JSON.stringify(out, null, 1)}\n`)
+console.log(`Wrote themes/iterm2.json with ${Object.keys(out).length} iTerm2 Color Schemes themes`)
 if (skipped.length > 0) console.log(`Skipped ${skipped.length}:\n${skipped.join('\n')}`)

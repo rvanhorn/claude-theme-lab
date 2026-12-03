@@ -4,7 +4,7 @@ import { makeColors } from './make-colors.js'
 
 // Dark looks for Claude Desktop: five originals, then looks adapted from popular
 // editor themes. Each is the data a mod would pass to $.theme.set: colors through
-// makeColors, plus a backdrop and a style. themes/ghostty.ts adds the Ghostty group.
+// makeColors, plus a backdrop and a style. themes/iterm2.ts adds the iTerm2 Color Schemes group.
 
 export type ThemeGroup = 'original' | 'editor' | 'ghostty'
 

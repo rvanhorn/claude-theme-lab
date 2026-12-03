@@ -43,7 +43,7 @@ bun run lab
 ## Develop
 
 - `themes/themes.ts` holds the hand-made themes: colors for `makeColors`, a backdrop, and message styles.
-- `themes/import-ghostty.ts` reads Ghostty's theme files into `themes/ghostty.json`; `themes/ghostty.ts` converts them into themes. Run `bun themes/import-ghostty.ts` after a Ghostty update, then `bun run build`.
+- `themes/import-ghostty.ts` reads the iTerm2 Color Schemes that Ghostty bundles into `themes/iterm2.json`; `themes/iterm2.ts` converts them into themes. Run `bun themes/import-ghostty.ts` after a Ghostty update, then `bun run build`.
 - `site/template.html` is the Theme Lab page. The build inlines the themes into `site/index.html`.
 - `mod/` is the `theme-lab` mod. The build writes its themes to `mod/hooks/looks.gen.ts`; commit that file with the theme change.
 
