@@ -6,6 +6,17 @@
 <title>Claude Theme Lab</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Crect id='fd-s' x='5' y='3' width='8' height='26' rx='2.5'/%3E%3Cmask id='fd-m0' maskUnits='userSpaceOnUse' x='0' y='0' width='32' height='32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cg stroke='%23000' stroke-width='1.4'%3E%3Cuse href='%23fd-s' transform='rotate(22 9 25)'/%3E%3Cuse href='%23fd-s' transform='rotate(44 9 25)'/%3E%3Cuse href='%23fd-s' transform='rotate(66 9 25)'/%3E%3C/g%3E%3C/mask%3E%3Cmask id='fd-m1' maskUnits='userSpaceOnUse' x='0' y='0' width='32' height='32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cg stroke='%23000' stroke-width='1.4'%3E%3Cuse href='%23fd-s' transform='rotate(44 9 25)'/%3E%3Cuse href='%23fd-s' transform='rotate(66 9 25)'/%3E%3C/g%3E%3C/mask%3E%3Cmask id='fd-m2' maskUnits='userSpaceOnUse' x='0' y='0' width='32' height='32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cuse href='%23fd-s' transform='rotate(66 9 25)' stroke='%23000' stroke-width='1.4'/%3E%3C/mask%3E%3Cmask id='fd-m3' maskUnits='userSpaceOnUse' x='0' y='0' width='32' height='32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Ccircle cx='9' cy='25' r='1.6'/%3E%3C/mask%3E%3C/defs%3E%3Cg transform='translate(1 0)'%3E%3Cg mask='url(%23fd-m0)'%3E%3Cuse href='%23fd-s' fill='%237cc77a'/%3E%3C/g%3E%3Cg mask='url(%23fd-m1)'%3E%3Cuse href='%23fd-s' transform='rotate(22 9 25)' fill='%2370b4e5'/%3E%3C/g%3E%3Cg mask='url(%23fd-m2)'%3E%3Cuse href='%23fd-s' transform='rotate(44 9 25)' fill='%23a98cf0'/%3E%3C/g%3E%3Cg mask='url(%23fd-m3)'%3E%3Cuse href='%23fd-s' transform='rotate(66 9 25)' fill='%23e5738f'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <meta name="description" content="Browse Claude Desktop themes on a drawn Desktop window, customize one, and copy the /look command or a custom-theme prompt.">
+<!-- The link preview: og.ts renders site/og.png, and the Pages workflow publishes it beside this page. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Claude Theme Lab">
+<meta property="og:title" content="Claude Theme Lab">
+<meta property="og:description" content="Browse Claude Desktop themes on a drawn Desktop window, customize one, and copy the /look command or a custom-theme prompt.">
+<meta property="og:url" content="https://rvanhorn.github.io/claude-theme-lab/">
+<meta property="og:image" content="https://rvanhorn.github.io/claude-theme-lab/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Claude Theme Lab: preview and apply themes for the Claude desktop app, with a grid of themed app windows.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
@@ -112,8 +123,8 @@ button,input,select{font:inherit;color:inherit}
 .trow{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:4px 8px;border:1px solid transparent;border-radius:6px;background:none;text-align:left;cursor:pointer}
 .trow[aria-current=true]{background:var(--raised);border-color:var(--line);font-weight:600}
 @media(hover:hover) and (pointer:fine){.trow:hover{border-color:var(--line)}}
-.trow .mini{width:36px;flex:none;border:1px solid var(--line);border-radius:4px}
-.trow .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow .mini{width:64px;flex:none;border:1px solid var(--line);border-radius:4px}
+.trow .nm{flex:1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;line-height:1.3}
 .empty{padding:16px 8px;display:grid;gap:10px;justify-items:start}
 .empty p{margin:0}
 .fallback{min-height:var(--h);width:22ch;padding:0 8px;border:1px solid var(--line);border-radius:var(--r);background:var(--input);font:13px ui-monospace,Menlo,monospace}
@@ -164,16 +175,18 @@ legend{padding:0;margin:0 0 4px;font-weight:600}
 
 /* The page. */
 :root{color-scheme:dark;--page:#101114;--panel:#16171b;--raised:#1e2025;--input:#101114;--ink:#e4e6ea;--muted:#a4a8b1;--accent:#8fb3f0;--fill:#8fb3f0;--on-fill:#101114;--line:#ffffff1f}
-.shell{display:grid;grid-template-columns:328px minmax(0,1fr);min-height:100vh}
+.shell{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}
 .rail{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--panel)}
 .rail-head{display:grid;gap:10px;padding:16px 12px 8px}
-.brand{margin:0 0 2px;font-weight:600;font-size:15px}
+.brand{margin:0;font-weight:600;font-size:15px}
+.rail-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
 .find{display:flex;gap:6px}
 .find .search input,.find .btn{background:var(--raised);border-color:var(--line)}
 .find .btn kbd{font:12px/1 Geist,system-ui,sans-serif;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:3px 5px}
-.list-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:4px 12px 0;padding:8px 8px 6px;border-top:1px solid var(--line)}
-.list-head h2{margin:0;font-size:13px;font-weight:600}
-.count{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+/* Beside the preview the rail is narrow: search takes its own row, Filter and the dice the next. */
+@media(min-width:861px){.find{flex-wrap:wrap}.find .search{flex-basis:100%}.find .btn{flex:1}}
+.rail-head::after{content:"";height:1px;margin:2px -12px 0;background:var(--line)}
+.count{flex:none;white-space:nowrap;color:var(--accent);font-size:13px;font-variant-numeric:tabular-nums}
 .rail .list{flex:1;overflow-y:auto;padding:0 8px 16px}
 .content{padding:20px clamp(16px,2.5vw,32px) 32px;display:flex;flex-direction:column;gap:14px}
 .head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 24px}
@@ -201,13 +214,13 @@ legend{padding:0;margin:0 0 4px;font-weight:600}
 <div class="shell">
   <nav class="rail" aria-label="Themes">
     <div class="rail-head">
-      <p class="brand"><span class="logo" id="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="20" height="20"><defs><rect id="fd-s" x="5" y="3" width="8" height="26" rx="2.5"/><mask id="fd-m0" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><g stroke="#000" stroke-width="1.4"><use href="#fd-s" transform="rotate(22 9 25)"/><use href="#fd-s" transform="rotate(44 9 25)"/><use href="#fd-s" transform="rotate(66 9 25)"/></g></mask><mask id="fd-m1" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><g stroke="#000" stroke-width="1.4"><use href="#fd-s" transform="rotate(44 9 25)"/><use href="#fd-s" transform="rotate(66 9 25)"/></g></mask><mask id="fd-m2" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><use href="#fd-s" transform="rotate(66 9 25)" stroke="#000" stroke-width="1.4"/></mask><mask id="fd-m3" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><circle cx="9" cy="25" r="1.6"/></mask></defs><g transform="translate(1 0)"><g mask="url(#fd-m0)"><use href="#fd-s" fill="#7cc77a"/></g><g mask="url(#fd-m1)"><use href="#fd-s" transform="rotate(22 9 25)" fill="#70b4e5"/></g><g mask="url(#fd-m2)"><use href="#fd-s" transform="rotate(44 9 25)" fill="#a98cf0"/></g><g mask="url(#fd-m3)"><use href="#fd-s" transform="rotate(66 9 25)" fill="#e5738f"/></g></g></svg></span>Claude <b>Theme Lab</b></p>
+      <div class="rail-top"><p class="brand"><span class="logo" id="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="20" height="20"><defs><rect id="fd-s" x="5" y="3" width="8" height="26" rx="2.5"/><mask id="fd-m0" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><g stroke="#000" stroke-width="1.4"><use href="#fd-s" transform="rotate(22 9 25)"/><use href="#fd-s" transform="rotate(44 9 25)"/><use href="#fd-s" transform="rotate(66 9 25)"/></g></mask><mask id="fd-m1" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><g stroke="#000" stroke-width="1.4"><use href="#fd-s" transform="rotate(44 9 25)"/><use href="#fd-s" transform="rotate(66 9 25)"/></g></mask><mask id="fd-m2" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><use href="#fd-s" transform="rotate(66 9 25)" stroke="#000" stroke-width="1.4"/></mask><mask id="fd-m3" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><circle cx="9" cy="25" r="1.6"/></mask></defs><g transform="translate(1 0)"><g mask="url(#fd-m0)"><use href="#fd-s" fill="#7cc77a"/></g><g mask="url(#fd-m1)"><use href="#fd-s" transform="rotate(22 9 25)" fill="#70b4e5"/></g><g mask="url(#fd-m2)"><use href="#fd-s" transform="rotate(44 9 25)" fill="#a98cf0"/></g><g mask="url(#fd-m3)"><use href="#fd-s" transform="rotate(66 9 25)" fill="#e5738f"/></g></g></svg></span>Claude <b>Theme Lab</b></p><span class="count" id="count" aria-live="polite"></span></div>
       <div class="find">
         <label class="search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg><input type="search" id="q" aria-label="Search Themes" autocomplete="off"><kbd>&#8984;K</kbd></label>
         <button class="btn" id="filter" type="button" aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="F" title="Filter (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter<b class="badge" data-badge></b><kbd>F</kbd></button>
+        <button class="icon" id="random" type="button" aria-label="Random Theme" title="Random Theme"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><g fill="currentColor" stroke="none"><circle cx="8.5" cy="8.5" r="1.4"/><circle cx="15.5" cy="8.5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="8.5" cy="15.5" r="1.4"/><circle cx="15.5" cy="15.5" r="1.4"/></g></svg></button>
       </div>
     </div>
-    <div class="list-head"><h2>Themes</h2><span class="count" id="count" aria-live="polite"></span></div>
     <ul class="list" id="list"></ul>
   </nav>
   <main class="content">
@@ -778,9 +791,9 @@ $('custom').innerHTML = ico('palette') + 'Customize';
 $('use').innerHTML = ico('copy') + '<span data-label>Use This Theme</span>';
 $('prev').innerHTML = ico('up'); $('next').innerHTML = `<span style="display:inline-flex;transform:rotate(180deg)">${ico('up')}</span>`;
 $('ed-x').innerHTML = ico('x');
-Lab.init({
+const lab = Lab.init({
   list: $('list'), row: t => `${mini(t)}<span class="nm">${esc(t.name)}</span>`,
-  countText: (shown, total) => shown === total ? String(total) : `${shown} of ${total}`,
+  countText: shown => String(shown),
   search: $('q'), count: $('count'), filterButton: $('filter'), filterDialog: $('filters'),
   editor: $('ed'), editorDialog: $('editor'), editorButton: $('custom'),
   use: $('use'), fallback: $('fallback'), tabs: document.querySelector('.seg'), prev: $('prev'), next: $('next'),
@@ -789,6 +802,15 @@ Lab.init({
     $('name').textContent = base.name; $('tagline').textContent = base.tagline; $('tagline').title = base.tagline;
     $('meta').innerHTML = `${base._src} · ${base._mode}${edited ? ' <span class="edited">Edited</span>' : ''}`;
   },
+});
+// The dice picks a theme at random from the list as searched and filtered, never the current one.
+// It adds a history entry, so the browser's Back button returns to the theme before.
+$('random').addEventListener('click', () => {
+  const v = lab.state.visible.filter(t => t.id !== lab.state.id);
+  if (!v.length) return;
+  const id = v[Math.floor(Math.random() * v.length)].id;
+  history.pushState(null, '', '#' + id);
+  lab.pick(id, true);
 });
 });
 </script>
