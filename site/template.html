@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Claude Theme Lab</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Crect id='fd-s' x='5' y='3' width='8' height='26' rx='2.5'/%3E%3Cmask id='fd-m0' maskUnits='userSpaceOnUse' x='0' y='0' width='32' height='32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cg stroke='%23000' stroke-width='1.4'%3E%3Cuse href='%23fd-s' transform='rotate(22 9 25)'/%3E%3Cuse href='%23fd-s' transform='rotate(44 9 25)'/%3E%3Cuse href='%23fd-s' transform='rotate(66 9 25)'/%3E%3C/g%3E%3C/mask%3E%3Cmask id='fd-m1' maskUnits='userSpaceOnUse' x='0' y='0' width='32' height='32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cg stroke='%23000' stroke-width='1.4'%3E%3Cuse href='%23fd-s' transform='rotate(44 9 25)'/%3E%3Cuse href='%23fd-s' transform='rotate(66 9 25)'/%3E%3C/g%3E%3C/mask%3E%3Cmask id='fd-m2' maskUnits='userSpaceOnUse' x='0' y='0' width='32' height='32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cuse href='%23fd-s' transform='rotate(66 9 25)' stroke='%23000' stroke-width='1.4'/%3E%3C/mask%3E%3Cmask id='fd-m3' maskUnits='userSpaceOnUse' x='0' y='0' width='32' height='32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Ccircle cx='9' cy='25' r='1.6'/%3E%3C/mask%3E%3C/defs%3E%3Cg transform='translate(1 0)'%3E%3Cg mask='url(%23fd-m0)'%3E%3Cuse href='%23fd-s' fill='%237cc77a'/%3E%3C/g%3E%3Cg mask='url(%23fd-m1)'%3E%3Cuse href='%23fd-s' transform='rotate(22 9 25)' fill='%2370b4e5'/%3E%3C/g%3E%3Cg mask='url(%23fd-m2)'%3E%3Cuse href='%23fd-s' transform='rotate(44 9 25)' fill='%23a98cf0'/%3E%3C/g%3E%3Cg mask='url(%23fd-m3)'%3E%3Cuse href='%23fd-s' transform='rotate(66 9 25)' fill='%23e5738f'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<meta name="description" content="Browse Claude Desktop themes on a drawn Desktop window, customize one, and copy the /look command or a custom-theme prompt.">
+<meta name="description" content="Browse Claude Desktop themes on a drawn Desktop window, customize one, and copy the /look command that applies it or saves your version.">
 <!-- The link preview: og.ts renders site/og.png, and the Pages workflow publishes it beside this page. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Claude Theme Lab">
 <meta property="og:title" content="Claude Theme Lab">
-<meta property="og:description" content="Browse Claude Desktop themes on a drawn Desktop window, customize one, and copy the /look command or a custom-theme prompt.">
+<meta property="og:description" content="Browse Claude Desktop themes on a drawn Desktop window, customize one, and copy the /look command that applies it or saves your version.">
 <meta property="og:url" content="https://rvanhorn.github.io/claude-theme-lab/">
 <meta property="og:image" content="https://rvanhorn.github.io/claude-theme-lab/og.png">
 <meta property="og:image:width" content="1280">
@@ -485,8 +485,56 @@ const family = (hex, min) => { const o = oklch(hex); return o.C < min ? 'Neutral
 const COLORS = ['Neutral', ...HUES.map(h => h[0])];
 const DOT = { Neutral: '#8a8f98', Red: '#e5484d', Orange: '#f76b15', Yellow: '#ffc53d', Green: '#46a758', Cyan: '#00a2c7', Blue: '#3e63dd', Purple: '#8e4ec6', Pink: '#d6409f' };
 // The ghostty group comes from the iTerm2 Color Schemes collection, which Ghostty itself uses.
-const SOURCES = { original: 'Originals', editor: 'Editor Themes', ghostty: 'iTerm2 Color Schemes' };
-const SHORT = { original: 'Original', editor: 'Editor Theme', ghostty: 'iTerm2' };
+const SOURCES = { custom: 'Custom', original: 'Originals', editor: 'Editor Themes', ghostty: 'iTerm2 Color Schemes' };
+const SHORT = { custom: 'Custom', original: 'Original', editor: 'Editor Theme', ghostty: 'iTerm2' };
+const ROLES = [['surface-0', 'Sidebar'], ['surface-1', 'Background'], ['surface-2', 'Raised'], ['surface-3', 'Selected'], ['text-primary', 'Text'], ['text-secondary', 'Secondary Text'], ['text-muted', 'Muted Text'], ['accent', 'Accent'], ['accentFill', 'Accent Fill'], ['onAccent', 'Text on Accent'], ['added', 'Added Lines'], ['removed', 'Removed Lines']];
+const isAnchor = k => k.startsWith('surface') || k.startsWith('text');
+const get = (t, k) => (isAnchor(k) ? t.anchors : t.tokens)[k];
+const HEX6 = /^#[0-9a-f]{6}$/i;
+
+// A pattern look's vector in new colors: path i takes color i, the last color the rest, as in mod/hooks/custom.ts.
+function recolor(from, colors) {
+  const v = THEMES.find(t => t.id === from)?.backdrop?.vector;
+  return v && { vector: { ...v, paths: v.paths.map((p, i) => ({ ...(typeof p === 'string' ? { d: p } : p), color: colors[Math.min(i, colors.length - 1)] })) } };
+}
+// A style with one corner radius on the person's messages and Claude's.
+function rounded(style, r) {
+  const round = rule => [].concat(rule ?? {}).map(x => ({ ...x, radius: r }));
+  const out = { ...style, UserMessage: round(style.UserMessage) };
+  if (style.AssistantMessage) out.AssistantMessage = round(style.AssistantMessage);
+  return out;
+}
+
+// The custom looks /look hands over after #customs=, kept for reloads of this tab. Each is the shape
+// /look save took (mod/hooks/custom.ts): a base look plus its changed colors, background, and corners.
+// The link can come from anywhere, so a background with text other than colors and path data is dropped.
+const SAFE = v => typeof v === 'string' ? /^[\w #.,-]*$/.test(v) : v === null || typeof v !== 'object' || Object.values(v).every(SAFE);
+function readCustoms() {
+  // Storage throws where the browser blocks it; the hash still works then.
+  const kept = { get: () => { try { return sessionStorage.getItem('customs'); } catch { return null; } }, set: v => { try { sessionStorage.setItem('customs', v); } catch {} } };
+  try {
+    const h = location.hash.match(/^#customs=(.*)$/s);
+    const text = h ? decodeURIComponent(h[1]) : kept.get();
+    if (h) kept.set(text);
+    const all = JSON.parse(text);
+    return all && typeof all === 'object' ? Object.entries(all) : [];
+  } catch { return []; }
+}
+function customTheme([id, c]) {
+  const b = THEMES.find(t => t.id === c?.base);
+  if (!b || !/^custom-[a-z0-9-]+$/.test(id) || typeof c.name !== 'string' || !SAFE(c.backdrop ?? null)) return [];
+  const t = { ...b, id, group: 'custom', name: c.name, tagline: `Your custom theme, based on ${b.name}`, notes: [], anchors: { ...b.anchors }, tokens: { ...b.tokens }, custom: c };
+  for (const [k, v] of Object.entries(c.colors || {})) if (ROLES.some(([r]) => r === k) && HEX6.test(v)) (isAnchor(k) ? t.anchors : t.tokens)[k] = v.toLowerCase();
+  const bd = c.backdrop;
+  if (bd === null) { t.backdrop = undefined; t.scene = undefined; }
+  else if (bd && 'pattern' in bd) { t.backdrop = Array.isArray(bd.colors) && bd.colors.length ? recolor(bd.pattern, bd.colors) : undefined; t.scene = undefined; }
+  else if (bd) { t.scene = bd.scene && THEMES.find(x => x.backdrop?.scene === bd.scene)?.scene; t.backdrop = !bd.scene || t.scene ? bd : undefined; }
+  const radii = [].concat(c.radius ?? []);
+  if (radii.length && radii.every(r => typeof r === 'number' && r >= 0)) t.style = rounded(b.style, c.radius);
+  return [t];
+}
+// Custom looks lead the catalog, so the page opens on the first one.
+THEMES.unshift(...readCustoms().flatMap(customTheme));
 
 THEMES.forEach((t, i) => {
   t._n = i + 1;
@@ -500,7 +548,7 @@ THEMES.forEach((t, i) => {
 });
 
 const FACETS = [
-  { key: 'source', label: 'Source', of: t => t._src, options: Object.values(SOURCES) },
+  { key: 'source', label: 'Source', of: t => t._src, options: Object.values(SOURCES).filter(s => THEMES.some(t => t._src === s)) },
   { key: 'mode', label: 'Appearance', of: t => t._mode, options: ['Dark', 'Light'] },
   { key: 'tint', label: 'Background Tint', of: t => t._tint, options: COLORS, dots: true },
   { key: 'accent', label: 'Accent Color', of: t => t._accent, options: COLORS, dots: true },
@@ -511,10 +559,6 @@ const ORDER = {
   name: (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }),
   catalog: (a, b) => a._n - b._n,
 };
-const ROLES = [['surface-0', 'Sidebar'], ['surface-1', 'Background'], ['surface-2', 'Raised'], ['surface-3', 'Selected'], ['text-primary', 'Text'], ['text-secondary', 'Secondary Text'], ['text-muted', 'Muted Text'], ['accent', 'Accent'], ['accentFill', 'Accent Fill'], ['onAccent', 'Text on Accent'], ['added', 'Added Lines'], ['removed', 'Removed Lines']];
-const isAnchor = k => k.startsWith('surface') || k.startsWith('text');
-const get = (t, k) => (isAnchor(k) ? t.anchors : t.tokens)[k];
-
 // Background and message-shape presets, reused from the hand-made looks and drawn in the custom theme's colors.
 const isHex = h => /^#[0-9a-f]{6}/i.test(h);
 const mix = (a, b, p) => {
@@ -523,26 +567,20 @@ const mix = (a, b, p) => {
   return '#' + x.map((v, i) => Math.round(v * p + y[i] * (1 - p)).toString(16).padStart(2, '0')).join('');
 };
 const byId = id => THEMES.find(t => t.id === id);
-const pattern = (from, colors) => {
-  const v = byId(from).backdrop.vector;
-  return { backdrop: { vector: { ...v, paths: v.paths.map((p, i) => ({ ...p, color: colors[Math.min(i, colors.length - 1)] })) } } };
-};
+// A pattern preset keeps its pattern's id and colors, which /look save takes as { pattern, colors }.
+const pattern = (from, colors) => ({ backdrop: recolor(from, colors), pattern: { pattern: from, colors } });
 const faint = (A, p) => mix(A['text-primary'], A['surface-1'], p);
 const BACKDROPS = [
   { key: 'own', label: 'Theme Default' },
-  { key: 'plain', label: 'Plain', make: () => ({}), says: () => 'none, a plain background' },
-  { key: 'glow', label: 'Soft Glow', make: (A, T) => ({ backdrop: { gradient: { shape: 'radial', stops: [{ at: 0, color: mix(T.accent, A['surface-1'], .14) }, { at: 1, color: A['surface-1'] }] } } }),
-    says: m => `a radial glow from ${m.backdrop.gradient.stops[0].color} at the center to ${m.backdrop.gradient.stops[1].color} at the edges` },
-  { key: 'fade', label: 'Fade', make: (A, T) => ({ backdrop: { gradient: { angle: 180, stops: [{ at: 0, color: A['surface-1'] }, { at: 1, color: mix(T.accent, A['surface-1'], .12) }] } } }),
-    says: m => `a top-to-bottom fade from ${m.backdrop.gradient.stops[0].color} to ${m.backdrop.gradient.stops[1].color}` },
-  { key: 'grid', label: 'Grid', from: 'blueprint', make: A => pattern('blueprint', [faint(A, .05), faint(A, .09)]) },
-  { key: 'diamonds', label: 'Diamonds', from: 'midnight-library', make: A => pattern('midnight-library', [faint(A, .07)]) },
-  { key: 'waves', label: 'Waves', from: 'kanagawa', make: A => pattern('kanagawa', [faint(A, .08)]) },
-  { key: 'contours', label: 'Contours', from: 'trailhead', make: A => pattern('trailhead', [faint(A, .08)]) },
-  { key: 'aurora', label: 'Aurora (Animated)', from: 'aurora', make: A => ({ backdrop: { scene: 'aurora', glass: { blur: 24, tint: A['surface-1'], opacity: .62 } }, scene: byId('aurora').scene }),
-    says: m => `the animated aurora scene from the look aurora, under frosted glass tinted ${m.backdrop.glass.tint} at 62 percent` },
+  { key: 'plain', label: 'Plain', make: () => ({}) },
+  { key: 'glow', label: 'Soft Glow', make: (A, T) => ({ backdrop: { gradient: { shape: 'radial', stops: [{ at: 0, color: mix(T.accent, A['surface-1'], .14) }, { at: 1, color: A['surface-1'] }] } } }) },
+  { key: 'fade', label: 'Fade', make: (A, T) => ({ backdrop: { gradient: { angle: 180, stops: [{ at: 0, color: A['surface-1'] }, { at: 1, color: mix(T.accent, A['surface-1'], .12) }] } } }) },
+  { key: 'grid', label: 'Grid', make: A => pattern('blueprint', [faint(A, .05), faint(A, .09)]) },
+  { key: 'diamonds', label: 'Diamonds', make: A => pattern('midnight-library', [faint(A, .07)]) },
+  { key: 'waves', label: 'Waves', make: A => pattern('kanagawa', [faint(A, .08)]) },
+  { key: 'contours', label: 'Contours', make: A => pattern('trailhead', [faint(A, .08)]) },
+  { key: 'aurora', label: 'Aurora (Animated)', make: A => ({ backdrop: { scene: 'aurora', glass: { blur: 24, tint: A['surface-1'], opacity: .62 } }, scene: byId('aurora').scene }) },
 ];
-const bgSays = (bd, m) => bd.says ? bd.says(m) : `the ${bd.label.toLowerCase()} pattern from the look ${bd.from}, drawn in ${[...new Set(m.backdrop.vector.paths.map(p => p.color))].join(' and ')}`;
 const SHAPES = [
   { key: 'own', label: 'Theme Default' },
   { key: 'square', label: 'Square', r: 0 },
@@ -552,9 +590,6 @@ const SHAPES = [
   { key: 'bubble', label: 'Speech Bubble', r: [16, 16, 4, 16] },
   { key: 'tab', label: 'Tab', r: [4, 18, 18, 18] },
 ];
-const shapeSays = s => Array.isArray(s.r)
-  ? `${s.label}, corners of ${s.r.slice(0, 3).join(', ')}, and ${s.r[3]} pixels (top left, top right, bottom right, bottom left)`
-  : `${s.label}, corners of ${s.r} pixels`;
 
 function init(o) {
   const state = { q: '', sel: Object.fromEntries(FACETS.map(f => [f.key, new Set()])), sort: 'name', id: THEMES[0].id, screen: 'chat', edits: {}, names: {}, looks: {}, visible: THEMES };
@@ -566,11 +601,7 @@ function init(o) {
     for (const [k, v] of Object.entries(state.edits[t.id] || {})) (isAnchor(k) ? out.anchors : out.tokens)[k] = v;
     const lk = lookOf(t.id), bd = BACKDROPS.find(b => b.key === lk.bg), sh = SHAPES.find(s => s.key === lk.shape);
     if (bd.make) { const m = bd.make(out.anchors, out.tokens); out.backdrop = m.backdrop; out.scene = m.scene; }
-    if (sh.r !== undefined) {
-      const round = r => [].concat(r ?? {}).map(x => ({ ...x, radius: sh.r }));
-      out.style = { ...t.style, UserMessage: round(t.style.UserMessage) };
-      if (t.style.AssistantMessage) out.style.AssistantMessage = round(t.style.AssistantMessage);
-    }
+    if (sh.r !== undefined) out.style = rounded(t.style, sh.r);
     return out;
   };
   const matchQ = t => !state.q || t.name.toLowerCase().includes(state.q) || t.id.includes(state.q);
@@ -644,9 +675,9 @@ function init(o) {
     <label class="field"><span>Message Shape</span><select data-shape>${SHAPES.map(s => `<option value="${s.key}">${s.label}</option>`).join('')}</select></label>
     <div class="ed-rows">${ROLES.map(([k, l]) => `<div class="ed-row"><input type="color" id="ed-${k}" data-role="${k}"><label for="ed-${k}">${l}</label><input type="text" class="hex" data-hex="${k}" aria-label="${l} Hex Value" spellcheck="false" maxlength="7"></div>`).join('')}</div>
     <div class="ed-swap"><span class="ed-sub">Swap Two Colors</span><select data-a aria-label="First Color">${opts}</select><select data-b aria-label="Second Color">${opts}</select><button type="button" class="btn" data-swap>${ico('swap')}Swap</button></div>
-    <div class="ed-prompt"><span class="ed-sub">Prompt</span><textarea data-prompt readonly rows="7" aria-label="Prompt for Your Custom Theme"></textarea>
-    <p class="ed-note">Paste it into any Claude Code session to save this theme under your name and switch to it.</p>
-    <div class="ed-acts"><button type="button" class="btn primary" data-copy-prompt>${ico('copy')}<span data-label>Copy Prompt</span></button><button type="button" class="btn" data-unedit>${ico('reset')}Reset Changes</button></div></div>`;
+    <div class="ed-prompt"><span class="ed-sub">Command</span><textarea data-command readonly rows="6" aria-label="Command That Saves Your Custom Theme"></textarea>
+    <p class="ed-note" data-note></p>
+    <div class="ed-acts"><button type="button" class="btn primary" data-copy-command>${ico('copy')}<span data-label>Copy Command</span></button><button type="button" class="btn" data-unedit>${ico('reset')}Reset Changes</button></div></div>`;
   ed.querySelector('[data-b]').value = 'surface-1';
   const setEdit = (k, v) => { (state.edits[state.id] ||= {})[k] = v; show(); };
   ed.addEventListener('input', e => {
@@ -666,21 +697,32 @@ function init(o) {
       show();
     }
     if (e.target.closest('[data-unedit]')) { delete state.edits[state.id]; delete state.names[state.id]; delete state.looks[state.id]; show(); }
-    if (e.target.closest('[data-copy-prompt]')) copyText(prompt(), e.target.closest('button'), ed.querySelector('[data-prompt]'), 'Copied Prompt', () => 'Copy Prompt');
+    if (e.target.closest('[data-copy-command]')) copyText(saveCommand(), e.target.closest('button'), ed.querySelector('[data-command]'), 'Copied Command', () => 'Copy Command');
   });
-  // The custom theme's name, and the prompt that saves and applies it with every color spelled out,
-  // plus the background and message shape when they differ from the base look's own.
-  const nameOf = b => (state.names[b.id] || '').trim() || `${b.name} Custom`;
-  function prompt() {
-    const b = base(), t = edited(b), lk = lookOf(b.id);
+  // The custom theme's name: the one typed, else a custom theme's own name, else the base look's
+  // name and "Custom". /look save needs a letter or digit and at most 40 characters.
+  const defaultName = b => (b.custom ? b.name : `${b.name.slice(0, 33).trim()} Custom`);
+  const nameOf = b => {
+    const typed = (state.names[b.id] || '').trim();
+    return /[a-z0-9]/i.test(typed) ? typed : defaultName(b);
+  };
+  // The id /look save files a name under, as customId in mod/hooks/custom.ts makes it.
+  const customId = name => `custom-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+  // /look save with the JSON that parse in mod/hooks/custom.ts accepts: the look it starts from, the colors
+  // that differ from that look, and the background and corner radius when they differ from its own.
+  // A custom theme starts from its own base look and keeps its saved background and corners.
+  function saveCommand() {
+    const b = base(), t = edited(b), lk = lookOf(b.id), from = b.custom;
+    const root = from ? byId(from.base) : b;
+    const out = { name: nameOf(b), base: root.id };
+    const colors = Object.fromEntries(ROLES.map(([k]) => [k, get(t, k).toLowerCase()]).filter(([k, v]) => HEX6.test(v) && v !== get(root, k).toLowerCase()));
+    if (Object.keys(colors).length) out.colors = colors;
     const bd = BACKDROPS.find(x => x.key === lk.bg), sh = SHAPES.find(x => x.key === lk.shape);
-    const extra = [
-      bd.make && `- Background: ${bd.label}, ${bgSays(bd, bd.make(t.anchors, t.tokens))}`,
-      sh.r !== undefined && `- Message shape: ${shapeSays(sh)}, on user and assistant messages`,
-    ].filter(Boolean);
-    return [`Save a custom Claude Desktop look named "${nameOf(b)}" with the theme-lab mod, based on the look ${b.id}, and switch to it. Use these colors:`,
-      ...ROLES.map(([k, l]) => `- ${l} (${k}): ${get(t, k)}`),
-      ...(extra.length ? ['Keep the rest of its look, with these changes:', ...extra] : [])].join('\n');
+    if (bd.make) { const m = bd.make(t.anchors, t.tokens); out.backdrop = m.pattern || m.backdrop || null; }
+    else if (from && from.backdrop !== undefined) out.backdrop = from.backdrop;
+    if (sh.r !== undefined) out.radius = sh.r;
+    else if (from && from.radius !== undefined) out.radius = from.radius;
+    return `/look save ${JSON.stringify(out)}`;
   }
   if (o.editorDialog) drawer(o.editorDialog, o.editorButton);
 
@@ -694,10 +736,10 @@ function init(o) {
     clearTimeout(button._t);
     button._t = setTimeout(() => { button._t = 0; label.textContent = idle(); if (field === o.fallback) field.hidden = true; }, 2500);
   }
-  // Use copies /look <id>; once the colors are edited it copies the custom theme's prompt instead.
-  const useLabel = () => (isCustom(state.id) ? 'Copy Custom Prompt' : 'Use This Theme');
+  // Use copies /look <id>; once the theme is edited it copies the /look save command instead.
+  const useLabel = () => (isCustom(state.id) ? 'Copy Save Command' : 'Use This Theme');
   o.use.addEventListener('click', () => {
-    if (isCustom(state.id)) copyText(prompt(), o.use, o.fallback, 'Copied Prompt', useLabel);
+    if (isCustom(state.id)) copyText(saveCommand(), o.use, o.fallback, 'Copied /look save', useLabel);
     else copyText(`/look ${state.id}`, o.use, o.fallback, `Copied /look ${state.id}`, useLabel);
   });
 
@@ -709,12 +751,13 @@ function init(o) {
     const custom = isCustom(b.id);
     ed.querySelector('[data-bg]').value = lookOf(b.id).bg;
     ed.querySelector('[data-shape]').value = lookOf(b.id).shape;
-    o.use.title = custom ? `Copies a prompt that saves your colors as "${nameOf(b)}"` : `Copies /look ${b.id} for any Claude Code session`;
+    o.use.title = custom ? `Copies /look save, which saves your changes as "${nameOf(b)}"` : `Copies /look ${b.id} for any Claude Code session`;
     if (!o.use._t) o.use.querySelector('[data-label]').textContent = useLabel();
     const nm = ed.querySelector('[data-name]');
-    nm.placeholder = `${b.name} Custom`;
+    nm.placeholder = defaultName(b);
     if (document.activeElement !== nm) nm.value = state.names[b.id] || '';
-    ed.querySelector('[data-prompt]').value = prompt();
+    ed.querySelector('[data-command]').value = saveCommand();
+    ed.querySelector('[data-note]').textContent = `Paste it into any Claude Code session with the theme-lab mod. It saves this theme as ${customId(nameOf(b))}, replacing any custom theme with that id, and switches to it.`;
     for (const [k] of ROLES) {
       const v = get(t, k);
       ed.querySelector(`[data-role="${k}"]`).value = /^#[0-9a-f]{6}$/i.test(v) ? v : '#000000';
