@@ -6,7 +6,7 @@ Themes for the Code tab of the Claude desktop app, a site to preview them, and a
 
 The Theme Lab shows each of its 747 themes on a drawn desktop window: a conversation, a diff, and a code file. Twenty are hand-made; the other 727 come from the [iTerm2 Color Schemes](https://github.com/mbadolato/iTerm2-Color-Schemes) collection.
 
-Pick a theme, press **Use This Theme**, and paste the copied `/look` command into a session. To change a theme's colors first, press **Customize**; once you edit them, the button reads **Copy Custom Prompt** and copies a prompt that asks Claude to save and apply your colors.
+Pick a theme, press **Use This Theme**, and paste the copied `/look` command into a session. To change a theme's colors first, press **Customize**; once you edit them, the button reads **Copy Save Command** and copies a `/look save` command that saves your colors as a custom theme and applies them.
 
 ## Add the mod to get the `/look` command
 
