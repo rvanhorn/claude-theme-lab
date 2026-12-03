@@ -11,7 +11,7 @@
     "lib": ["ES2022"]
   },
   "include": [
-    "/private/tmp/claude-501/bundled-skills/2.1.334/1cc7557df5303a2ec616d916e43f09e6/plugin-authoring/types/claude-code.d.ts",
+    "/private/tmp/claude-501/bundled-skills/2.1.334/293a6f29a8d10a79d17ab98dc51d7900/plugin-authoring/types/claude-code.d.ts",
     "themes/themes.ts",
     "themes/iterm2.ts",
     "themes/scenes.ts",
