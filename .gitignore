@@ -3,3 +3,4 @@ site/index.html
 .claude-plugin/types/
 mod/.claude-plugin/types/
 .DS_Store
+.idea/
